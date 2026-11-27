@@ -15,6 +15,7 @@ Future<void> addStore(BuildContext context, {init=false}) async {
 
   final StoreGet storeGet=Get.find();
   final FuncsService funcsService=Get.find();
+  final StatusGet statusGet=Get.find();
 
   StoreItem item=StoreItem("", StoreType.aria, "", null, "");
   bool load=false;
@@ -53,6 +54,8 @@ Future<void> addStore(BuildContext context, {init=false}) async {
                 if(checked){
                   storeGet.servers.add(item);
                   await storeGet.saveStore();
+                  // 连接校验通过后切换到新添加的 downloader
+                  statusGet.sevrerIndex.value=storeGet.servers.length-1;
                   if(init){
                     funcsService.init(Get.context!);
                   }
