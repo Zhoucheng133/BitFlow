@@ -90,37 +90,36 @@ class _MainAppState extends State<MainApp> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (!Platform.isAndroid) return;
 
-    if (Platform.isIOS || Platform.isAndroid) {
-      final size = MediaQuery.sizeOf(context);
-      final shortestSide = size.shortestSide;
+    final size = MediaQuery.sizeOf(context);
+    final shortestSide = size.shortestSide;
 
-      final isPhoneLike = shortestSide < 600;
+    final isPhoneLike = shortestSide < 600;
 
-      if (phoneLike != isPhoneLike) {
-        phoneLike = isPhoneLike;
-        applyOrientation(isPhoneLike);
-      }
+    if (phoneLike != isPhoneLike) {
+      phoneLike = isPhoneLike;
+      applyOrientation(isPhoneLike);
     }
   }
 
   Future<void> applyOrientation(bool isPhoneLike) async {
     if (Platform.isIOS || Platform.isAndroid) {
-      try {
-        if (phoneLike == true) {
+      try{
+        if(isPhoneLike){
           await SystemChrome.setPreferredOrientations([
             DeviceOrientation.portraitUp,
             DeviceOrientation.portraitDown,
           ]);
-        } else if (Platform.isAndroid) {
+        }else{
           await SystemChrome.setPreferredOrientations([
             DeviceOrientation.portraitUp,
             DeviceOrientation.portraitDown,
             DeviceOrientation.landscapeLeft,
-            DeviceOrientation.landscapeRight,
+            DeviceOrientation.landscapeRight
           ]);
         }
-      } catch (_) {}
+      }catch(_){}
     }
   }
 
