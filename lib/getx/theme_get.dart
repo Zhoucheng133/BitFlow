@@ -103,7 +103,8 @@ ThemeData buildAppTheme(Color accent, Brightness brightness) {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: canvas,
+      fillColor: paper,
+      hoverColor: Colors.transparent,
       border: fieldBorder,
       enabledBorder: fieldBorder,
       focusedBorder: fieldBorder.copyWith(
