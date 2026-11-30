@@ -82,10 +82,11 @@ class Sidebar extends StatelessWidget {
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<int>(
                   isExpanded: true,
+                  isDense: true,
                   borderRadius: BorderRadius.circular(12),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
-                    vertical: 8,
+                    vertical: 10,
                   ),
                   focusColor: Colors.transparent,
                   dropdownColor: colors.surface,
