@@ -1,3 +1,4 @@
+import 'package:bit_flow/components/about_content.dart';
 import 'package:bit_flow/components/server_manager.dart';
 import 'package:bit_flow/components/settings/setting_components.dart';
 import 'package:bit_flow/components/settings/setting_item.dart';
@@ -7,6 +8,7 @@ import 'package:bit_flow/getx/theme_get.dart';
 import 'package:bit_flow/service/funcs.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class SettingsContent extends StatelessWidget {
   const SettingsContent({super.key});
@@ -15,8 +17,12 @@ class SettingsContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final status = Get.find<StatusGet>();
     final colors = Theme.of(context).colorScheme;
-    final labels = ['basicSettings'.tr, 'downloaderSettings'.tr];
-    const icons = [Icons.tune_rounded, Icons.downloading_rounded];
+    final labels = ['basicSettings'.tr, 'downloaderSettings'.tr, 'about'.tr];
+    const icons = [
+      Icons.tune_rounded,
+      Icons.downloading_rounded,
+      Icons.info_outline_rounded,
+    ];
 
     return Align(
       alignment: Alignment.topLeft,
@@ -39,7 +45,8 @@ class SettingsContent extends StatelessWidget {
                     padding: const EdgeInsets.all(4),
                     child: Row(
                       children: [
-                        for (int i = 0; i < labels.length; i++)
+                        for (int i = 0; i < labels.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 6),
                           Semantics(
                             selected: i == selected,
                             child: TextButton.icon(
@@ -62,6 +69,7 @@ class SettingsContent extends StatelessWidget {
                               onPressed: () => status.settingsTab.value = i,
                             ),
                           ),
+                        ],
                       ],
                     ),
                   ),
@@ -71,6 +79,7 @@ class SettingsContent extends StatelessWidget {
               Expanded(
                 child: switch (selected) {
                   1 => const DownloaderSettings(),
+                  2 => const _AboutSettings(),
                   _ => const _BasicSettings(),
                 },
               ),
@@ -207,6 +216,43 @@ class _BasicSettings extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _AboutSettings extends StatefulWidget {
+  const _AboutSettings();
+
+  @override
+  State<_AboutSettings> createState() => _AboutSettingsState();
+}
+
+class _AboutSettingsState extends State<_AboutSettings> {
+  late final Future<PackageInfo> packageInfo = PackageInfo.fromPlatform();
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<PackageInfo>(
+      future: packageInfo,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(
+            child: SizedBox.square(
+              dimension: 26,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            ),
+          );
+        }
+        if (snapshot.hasError || snapshot.data == null) {
+          return const SizedBox.shrink();
+        }
+        return Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: AboutContent(version: 'v${snapshot.data!.version}'),
+          ),
+        );
+      },
     );
   }
 }

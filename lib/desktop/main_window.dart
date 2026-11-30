@@ -22,6 +22,42 @@ class MainWindow extends StatefulWidget {
   State<MainWindow> createState() => _MainWindowState();
 }
 
+class _WindowWaves extends CustomPainter {
+  const _WindowWaves({required this.color, required this.sidebarWidth});
+
+  final Color color;
+  final double sidebarWidth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final extension = (sidebarWidth + 250).clamp(0.0, size.width).toDouble();
+    final paint = Paint();
+    for (var layer = 0; layer < 3; layer++) {
+      final startY = size.height * (.70 + layer * .055);
+      final endY = size.height * (.80 + layer * .04);
+      final path = Path()
+        ..moveTo(0, startY)
+        ..cubicTo(
+          sidebarWidth * .5,
+          startY - size.height * .07,
+          sidebarWidth * .88,
+          endY - size.height * .08,
+          extension,
+          endY,
+        )
+        ..lineTo(extension, size.height)
+        ..lineTo(0, size.height)
+        ..close();
+      paint.color = color.withAlpha(8 + layer * 4);
+      canvas.drawPath(path, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WindowWaves oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.sidebarWidth != sidebarWidth;
+}
+
 class _MainWindowState extends State<MainWindow> with WindowListener {
   bool isMax = false;
   final FuncsService funcsService = Get.find();
@@ -137,27 +173,45 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
           Expanded(
             child: Stack(
               children: [
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _WindowWaves(
+                        color: Theme.of(context).colorScheme.primary,
+                        sidebarWidth: sidebarWidth,
+                      ),
+                    ),
+                  ),
+                ),
                 Row(
                   children: [
                     SizedBox(width: sidebarWidth, child: Sidebar()),
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.only(
+                          left: 10,
                           right: 12,
                           bottom: 12,
-                          top: 2,
+                          top: 8,
                         ),
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.surfaceContainerLow,
+                            color: Theme.of(context).colorScheme.surface,
                             border: Border.all(
                               color: Theme.of(
                                 context,
                               ).colorScheme.outlineVariant,
                             ),
                             borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.shadow.withValues(alpha: .07),
+                                blurRadius: 18,
+                                offset: const Offset(0, 5),
+                              ),
+                            ],
                           ),
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),

@@ -46,7 +46,7 @@ class TaskList extends StatelessWidget {
           }
           return ListView.separated(
             key: PageStorageKey((status.sevrerIndex.value, finished)),
-            padding: EdgeInsets.only(top: 2, bottom: mobile ? 150 : 6),
+            padding: EdgeInsets.only(bottom: mobile ? 112 : 0),
             itemCount: tasks.length,
             itemBuilder: (context, index) => TaskRow(
               key: ValueKey(tasks[index].id),

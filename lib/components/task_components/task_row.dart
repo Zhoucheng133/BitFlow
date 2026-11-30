@@ -186,7 +186,9 @@ class TaskRow extends StatelessWidget {
                     mobile: mobile,
                   ),
                 ),
-                if (!mobile && !selecting) ...[
+                if (!mobile && !finished && item.status == TaskStatus.wait)
+                  _WaitingStatus()
+                else if (!mobile && !selecting) ...[
                   const SizedBox(width: 12),
                   if (!finished &&
                       (item.status == TaskStatus.download ||
@@ -225,6 +227,35 @@ class TaskRow extends StatelessWidget {
         ),
       );
     });
+  }
+}
+
+class _WaitingStatus extends StatelessWidget {
+  const _WaitingStatus();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.schedule_rounded,
+            size: 16,
+            color: colors.onSurfaceVariant,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            'waiting'.tr,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -305,6 +336,8 @@ class _TaskDetails extends StatelessWidget {
       if (!finished && transferring && !hasError && item.uploadSpeed > 0)
         '↑ ${item.sizeString(item.uploadSpeed, useSpeed: true)}',
     ];
+    final waitingOnDesktop =
+        !mobile && !finished && item.status == TaskStatus.wait;
     final showProgress =
         !complete &&
         item.status != TaskStatus.seeding &&
@@ -360,7 +393,7 @@ class _TaskDetails extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: title),
-                if (!compact) ...[
+                if (!compact && !waitingOnDesktop) ...[
                   const SizedBox(width: 12),
                   ConstrainedBox(
                     constraints: BoxConstraints(
@@ -382,7 +415,7 @@ class _TaskDetails extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                if (compact || detail != null) ...[
+                if ((compact && !waitingOnDesktop) || detail != null) ...[
                   const SizedBox(width: 8),
                   ConstrainedBox(
                     constraints: BoxConstraints(

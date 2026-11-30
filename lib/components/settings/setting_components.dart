@@ -153,6 +153,8 @@ class _ConfigEditorState extends State<_ConfigEditor> {
         label: key.tr,
         child: Switch(
           value: values[key] as bool,
+          mouseCursor: SystemMouseCursors.basic,
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
           onChanged: saving
               ? null
               : (value) => setState(() {

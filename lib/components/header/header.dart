@@ -131,8 +131,8 @@ class _TaskControls extends StatelessWidget {
         compact: compact || selecting,
       );
       return Wrap(
-        spacing: 4,
-        runSpacing: 4,
+        spacing: 8,
+        runSpacing: 8,
         alignment: WrapAlignment.end,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
