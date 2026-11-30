@@ -53,6 +53,11 @@ class ServerManager extends StatelessWidget {
                 onPressed: () => addStore(context),
                 icon: const Icon(Icons.add_rounded),
               ),
+              IconButton(
+                tooltip: 'close'.tr,
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.close_rounded),
+              ),
             ],
           ),
         ),
