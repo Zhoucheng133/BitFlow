@@ -74,6 +74,7 @@ class TaskItem {
   late String? errorCode;
   // 错误信息
   late String? errorMessage;
+  bool isStopped;
 
   TaskItem({
     required this.name,
@@ -91,6 +92,7 @@ class TaskItem {
     required this.type,
     required this.errorCode,
     required this.errorMessage,
+    this.isStopped = false,
   });
 
   bool selected = false;
@@ -100,7 +102,7 @@ class TaskItem {
       case TaskStatus.download:
         return "downloading".tr;
       case TaskStatus.finish:
-        return "finished/stopped".tr;
+        return isStopped ? "stopped".tr : "finished/stopped".tr;
       case TaskStatus.pause:
         return "paused".tr;
       case TaskStatus.seeding:
@@ -152,11 +154,15 @@ class TaskItem {
     if (status == TaskStatus.seeding) {
       return "seeding".tr;
     }
+    if (downloadSpeed <= 0 || size <= completeBytes) {
+      return "--:--";
+    }
     try {
-      int sec = ((size - completeBytes) / downloadSpeed).round();
-      return formatDuration(sec);
+      final seconds = (size - completeBytes) / downloadSpeed;
+      if (!seconds.isFinite) return "--:--";
+      return formatDuration(seconds.round());
     } catch (_) {
-      return "/";
+      return "--:--";
     }
   }
 

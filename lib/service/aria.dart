@@ -262,6 +262,7 @@ class AriaService extends GetxController {
         int uploaded = int.parse(task['uploadLength']);
         String errorCode = task['errorCode'] ?? "";
         String errorMessage = task['errorMessage'] ?? "";
+        bool isStopped = task['status'] == 'removed';
         ls.add(
           TaskItem(
             name: name,
@@ -279,6 +280,7 @@ class AriaService extends GetxController {
             type: StoreType.aria,
             errorCode: errorCode,
             errorMessage: errorMessage,
+            isStopped: isStopped,
           ),
         );
       }

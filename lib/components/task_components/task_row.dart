@@ -277,22 +277,27 @@ class _TaskDetails extends StatelessWidget {
         item.errorCode != null &&
         item.errorCode!.isNotEmpty &&
         item.errorCode != '0';
+    final stopped =
+        finished &&
+        (item.isStopped || (!hasError && percent < 1));
     final transferring =
         item.status == TaskStatus.download || item.status == TaskStatus.seeding;
-    final complete = finished && percent == 1 && !hasError;
+    final complete = finished && percent == 1 && !hasError && !item.isStopped;
     final positive = colors.brightness == Brightness.dark
         ? const Color(0xff80c7a8)
         : const Color(0xff347b61);
     final (label, symbol, tint) = switch (item.status) {
+      _ when stopped => (
+        'stopped'.tr,
+        Icons.stop_circle_outlined,
+        colors.onSurfaceVariant,
+      ),
       _ when hasError => ('err'.tr, Icons.error_outline_rounded, colors.error),
-      _ when finished =>
-        complete
-            ? ('finished'.tr, Icons.check_circle_outline_rounded, positive)
-            : (
-                'stopped'.tr,
-                Icons.stop_circle_outlined,
-                colors.onSurfaceVariant,
-              ),
+      _ when finished => (
+        'finished'.tr,
+        Icons.check_circle_outline_rounded,
+        positive,
+      ),
       TaskStatus.download => (
         'downloading'.tr,
         Icons.arrow_downward_rounded,
@@ -325,11 +330,9 @@ class _TaskDetails extends StatelessWidget {
     );
     final detail = finished
         ? item.addTimeGet()
-        : item.status == TaskStatus.download &&
-              item.downloadSpeed > 0 &&
-              item.size > item.completeBytes
-        ? item.calTime()
-        : null;
+        : item.status == TaskStatus.download
+            ? item.calTime()
+            : null;
     final rates = <String>[
       if (!finished && transferring && !hasError && item.downloadSpeed > 0)
         '↓ ${item.sizeString(item.downloadSpeed, useSpeed: true)}',
