@@ -29,6 +29,7 @@ class AboutContent extends StatelessWidget {
               launchUrl(Uri.parse('https://github.com/Zhoucheng133/bitflow')),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: .min,
             children: [
               const FaIcon(FontAwesomeIcons.github, size: 15),
               const SizedBox(width: 5),
@@ -36,7 +37,7 @@ class AboutContent extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 10),
         InkWell(
           mouseCursor: SystemMouseCursors.click,
           onTap: () => showLicensePage(
@@ -45,6 +46,7 @@ class AboutContent extends StatelessWidget {
             context: context,
           ),
           child: Row(
+            mainAxisSize: .min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const FaIcon(FontAwesomeIcons.certificate, size: 15),

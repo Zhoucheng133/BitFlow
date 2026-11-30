@@ -25,14 +25,8 @@ class Sidebar extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  border: Border.all(color: colors.outlineVariant),
-                  borderRadius: BorderRadius.circular(12),
-                ),
+              Padding(
+                padding: .only(left: 5),
                 child: Icon(
                   Icons.move_to_inbox_rounded,
                   color: colors.primary,
@@ -63,7 +57,7 @@ class Sidebar extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 5),
           Obx(() {
             if (store.servers.isEmpty) {
               return OutlinedButton.icon(

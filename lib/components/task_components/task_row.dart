@@ -19,6 +19,60 @@ enum _TaskAction {
   final IconData icon;
 }
 
+({String label, IconData symbol, Color tint}) _statusInfo(
+  BuildContext context,
+  TaskItem item,
+  bool finished,
+) {
+  final colors = Theme.of(context).colorScheme;
+  final percent = item.calPercent();
+  final hasError =
+      item.errorCode != null &&
+      item.errorCode!.isNotEmpty &&
+      item.errorCode != '0';
+  final stopped = finished && (item.isStopped || (!hasError && percent < 1));
+  final positive = colors.brightness == Brightness.dark
+      ? const Color(0xff80c7a8)
+      : const Color(0xff347b61);
+  return switch (item.status) {
+    _ when stopped => (
+      label: 'stopped'.tr,
+      symbol: Icons.stop_circle_outlined,
+      tint: colors.onSurfaceVariant,
+    ),
+    _ when hasError => (
+      label: 'err'.tr,
+      symbol: Icons.error_outline_rounded,
+      tint: colors.error,
+    ),
+    _ when finished => (
+      label: 'finished'.tr,
+      symbol: Icons.check_circle_outline_rounded,
+      tint: positive,
+    ),
+    TaskStatus.download => (
+      label: 'downloading'.tr,
+      symbol: Icons.arrow_downward_rounded,
+      tint: colors.primary,
+    ),
+    TaskStatus.seeding => (
+      label: 'seeding'.tr,
+      symbol: Icons.arrow_upward_rounded,
+      tint: positive,
+    ),
+    TaskStatus.pause => (
+      label: 'paused'.tr,
+      symbol: Icons.pause_circle_outline_rounded,
+      tint: colors.onSurfaceVariant,
+    ),
+    _ => (
+      label: 'waiting'.tr,
+      symbol: Icons.schedule_rounded,
+      tint: colors.onSurfaceVariant,
+    ),
+  };
+}
+
 class TaskRow extends StatelessWidget {
   const TaskRow({
     super.key,
@@ -78,7 +132,7 @@ class TaskRow extends StatelessWidget {
     final tapPosition = details.globalPosition;
     final action = await showMenu<_TaskAction>(
       context: context,
-        position: RelativeRect.fromLTRB(
+      position: RelativeRect.fromLTRB(
         tapPosition.dx,
         tapPosition.dy,
         tapPosition.dx,
@@ -185,42 +239,33 @@ class TaskRow extends StatelessWidget {
                     item: item,
                     finished: finished,
                     mobile: mobile,
+                    showStatus: mobile || !finished || selecting,
                   ),
                 ),
                 if (!mobile && !finished && item.status == TaskStatus.wait)
                   _WaitingStatus()
-                else if (!mobile && !selecting) ...[
+                else if (!mobile && finished && !selecting) ...[
                   const SizedBox(width: 12),
-                  if (!finished &&
-                      (item.status == TaskStatus.download ||
-                          item.status == TaskStatus.pause ||
-                          item.status == TaskStatus.seeding))
-                    IconButton(
-                      iconSize: 18,
-                      style: IconButton.styleFrom(
-                        backgroundColor: colors.surfaceContainerLow,
-                      ),
-                      tooltip: item.status == TaskStatus.pause
-                          ? 'resume'.tr
-                          : 'pause'.tr,
-                      onPressed: item.status == TaskStatus.pause
-                          ? item.continueTask
-                          : item.pauseTask,
-                      icon: Icon(
-                        item.status == TaskStatus.pause
-                            ? Icons.play_arrow_rounded
-                            : Icons.pause_rounded,
-                      ),
-                    )
-                  else
-                    PopupMenuButton<_TaskAction>(
-                      icon: Icon(
-                        Icons.more_horiz_rounded,
-                        color: colors.onSurfaceVariant,
-                      ),
-                      itemBuilder: _menuItems,
-                      onSelected: (action) => _run(context, action),
+                  _TaskStatusLabel(item: item, finished: finished),
+                ] else if (!mobile && !finished && !selecting) ...[
+                  const SizedBox(width: 15),
+                  IconButton(
+                    iconSize: 18,
+                    style: IconButton.styleFrom(
+                      backgroundColor: colors.surfaceContainerLow,
                     ),
+                    tooltip: item.status == TaskStatus.pause
+                        ? 'resume'.tr
+                        : 'pause'.tr,
+                    onPressed: item.status == TaskStatus.pause
+                        ? item.continueTask
+                        : item.pauseTask,
+                    icon: Icon(
+                      item.status == TaskStatus.pause
+                          ? Icons.play_arrow_rounded
+                          : Icons.pause_rounded,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -260,15 +305,48 @@ class _WaitingStatus extends StatelessWidget {
   }
 }
 
+class _TaskStatusLabel extends StatelessWidget {
+  const _TaskStatusLabel({required this.item, required this.finished});
+
+  final TaskItem item;
+  final bool finished;
+
+  @override
+  Widget build(BuildContext context) {
+    final info = _statusInfo(context, item, finished);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(info.symbol, size: 14, color: info.tint),
+        const SizedBox(width: 4),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 160),
+          child: Text(
+            info.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: info.tint,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _TaskDetails extends StatelessWidget {
   const _TaskDetails({
     required this.item,
     required this.finished,
     required this.mobile,
+    required this.showStatus,
   });
   final TaskItem item;
   final bool finished;
   final bool mobile;
+  final bool showStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -278,44 +356,13 @@ class _TaskDetails extends StatelessWidget {
         item.errorCode != null &&
         item.errorCode!.isNotEmpty &&
         item.errorCode != '0';
-    final stopped =
-        finished &&
-        (item.isStopped || (!hasError && percent < 1));
     final transferring =
         item.status == TaskStatus.download || item.status == TaskStatus.seeding;
     final complete = finished && percent == 1 && !hasError && !item.isStopped;
-    final positive = colors.brightness == Brightness.dark
-        ? const Color(0xff80c7a8)
-        : const Color(0xff347b61);
-    final (label, symbol, tint) = switch (item.status) {
-      _ when stopped => (
-        'stopped'.tr,
-        Icons.stop_circle_outlined,
-        colors.onSurfaceVariant,
-      ),
-      _ when hasError => ('err'.tr, Icons.error_outline_rounded, colors.error),
-      _ when finished => (
-        'finished'.tr,
-        Icons.check_circle_outline_rounded,
-        positive,
-      ),
-      TaskStatus.download => (
-        'downloading'.tr,
-        Icons.arrow_downward_rounded,
-        colors.primary,
-      ),
-      TaskStatus.seeding => (
-        'seeding'.tr,
-        Icons.arrow_upward_rounded,
-        positive,
-      ),
-      TaskStatus.pause => (
-        'paused'.tr,
-        Icons.pause_circle_outline_rounded,
-        colors.onSurfaceVariant,
-      ),
-      _ => ('waiting'.tr, Icons.schedule_rounded, colors.onSurfaceVariant),
-    };
+    final info = _statusInfo(context, item, finished);
+    final label = info.label;
+    final symbol = info.symbol;
+    final tint = info.tint;
 
     final sizeText =
         complete ||
@@ -332,8 +379,13 @@ class _TaskDetails extends StatelessWidget {
     final detail = finished
         ? item.addTimeGet()
         : item.status == TaskStatus.download
-            ? item.calTime()
-            : null;
+        ? item.calTime()
+        : null;
+    // 已完成任务的时间紧跟在大小后面，用「·」隔开。
+    final sizeLine = finished && detail != null
+        ? '$sizeText  ·  $detail'
+        : sizeText;
+    final trailingDetail = finished ? null : detail;
     final rates = <String>[
       if (!finished && transferring && !hasError && item.downloadSpeed > 0)
         '↓ ${item.sizeString(item.downloadSpeed, useSpeed: true)}',
@@ -342,6 +394,15 @@ class _TaskDetails extends StatelessWidget {
     ];
     final waitingOnDesktop =
         !mobile && !finished && item.status == TaskStatus.wait;
+    final showInlineStatus = showStatus && !waitingOnDesktop;
+    // 下载中但速度为 0 时，状态文字与有速度时的文字颜色保持一致。
+    final idleDownloading =
+        !finished &&
+        !hasError &&
+        item.status == TaskStatus.download &&
+        item.downloadSpeed <= 0 &&
+        item.uploadSpeed <= 0;
+    final statusTint = idleDownloading ? colors.onSurface : tint;
     final showProgress =
         !complete &&
         item.status != TaskStatus.seeding &&
@@ -350,14 +411,14 @@ class _TaskDetails extends StatelessWidget {
         ? Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(symbol, size: 14, color: tint),
+              Icon(symbol, size: 14, color: statusTint),
               const SizedBox(width: 4),
               Flexible(
                 child: Text(
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: meta.copyWith(color: tint),
+                  style: meta.copyWith(color: statusTint),
                 ),
               ),
             ],
@@ -397,7 +458,7 @@ class _TaskDetails extends StatelessWidget {
             Row(
               children: [
                 Expanded(child: title),
-                if (!compact && !waitingOnDesktop) ...[
+                if (!compact && showInlineStatus) ...[
                   const SizedBox(width: 12),
                   ConstrainedBox(
                     constraints: BoxConstraints(
@@ -413,22 +474,23 @@ class _TaskDetails extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    sizeText,
+                    sizeLine,
                     style: meta,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                if ((compact && !waitingOnDesktop) || detail != null) ...[
+                if ((compact && showInlineStatus) ||
+                    trailingDetail != null) ...[
                   const SizedBox(width: 8),
                   ConstrainedBox(
                     constraints: BoxConstraints(
                       maxWidth: constraints.maxWidth * .54,
                     ),
-                    child: compact
+                    child: compact && showInlineStatus
                         ? statusLine
                         : Text(
-                            detail!,
+                            trailingDetail!,
                             style: meta,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -437,11 +499,11 @@ class _TaskDetails extends StatelessWidget {
                 ],
               ],
             ),
-            if (compact && detail != null)
+            if (compact && trailingDetail != null)
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  detail,
+                  trailingDetail,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: meta,
