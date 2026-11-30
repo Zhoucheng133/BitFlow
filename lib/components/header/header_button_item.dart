@@ -1,54 +1,42 @@
 import 'package:flutter/material.dart';
 
-enum ButtonSide{
-  left,
-  mid,
-  right,
-  both,
-}
-
-class HeaderButtonItem extends StatefulWidget {
-
-  final ButtonSide buttonSide;
-  final VoidCallback? func;
+class HeaderButtonItem extends StatelessWidget {
+  final VoidCallback? onPressed;
   final IconData icon;
-  final String? text;
-  final double? iconSize;
+  final String label;
+  final bool primary;
+  final bool compact;
 
-  const HeaderButtonItem({super.key, required this.buttonSide, this.func, required this.icon, this.text, this.iconSize});
+  const HeaderButtonItem({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+    this.primary = false,
+    this.compact = false,
+  });
 
-  @override
-  State<HeaderButtonItem> createState() => _HeaderButtonItemState();
-}
-
-class _HeaderButtonItemState extends State<HeaderButtonItem> {
   @override
   Widget build(BuildContext context) {
-    return FilledButton(
+    final colors = Theme.of(context).colorScheme;
+    if (compact && !primary) {
+      return IconButton(
+        tooltip: label,
+        onPressed: onPressed,
+        icon: Icon(icon, size: 19),
+        style: IconButton.styleFrom(backgroundColor: colors.surface),
+      );
+    }
+    return FilledButton.icon(
       style: FilledButton.styleFrom(
-        shape: RoundedRectangleBorder(
-          borderRadius: widget.buttonSide==ButtonSide.left ? BorderRadius.only(
-            topLeft: Radius.circular(10),
-            bottomLeft: Radius.circular(10)
-          ) : widget.buttonSide==ButtonSide.right ? BorderRadius.only(
-            topRight: Radius.circular(10),
-            bottomRight: Radius.circular(10) 
-          ) : widget.buttonSide==ButtonSide.both ? BorderRadius.circular(10) : BorderRadius.zero
-        ),
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        backgroundColor: primary ? colors.primary : colors.surface,
+        foregroundColor: primary ? colors.onPrimary : colors.onSurface,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
       ),
-      onPressed: widget.func,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            widget.icon,
-            size: widget.iconSize??17,
-          ),
-          if(widget.text!=null) const SizedBox(width: 5,),
-          if(widget.text!=null) Text(widget.text!)
-        ],
-      )
+      onPressed: onPressed,
+      icon: Icon(icon, size: 17),
+      label: Text(label),
     );
   }
 }

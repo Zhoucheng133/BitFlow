@@ -25,12 +25,14 @@ const Map<String, String> esES = {
   'close': 'Cerrar',
 
   'deleteThisTask': 'Eliminar esta tarea',
-  'deleteThisTaskContent': '¿Está seguro de que desea eliminar esta tarea? ¡Esta acción no se puede deshacer!',
+  'deleteThisTaskContent':
+      '¿Está seguro de que desea eliminar esta tarea? ¡Esta acción no se puede deshacer!',
   'deleteFile': 'Eliminar archivo',
   'deleteFileContent': '¿Eliminar los archivos junto con esta tarea?',
 
   'redownloadTask': 'Volver a descargar tarea',
-  'redownloadTaskContent': 'Esto eliminará la tarea de las completadas y la añadirá nuevamente como una nueva tarea',
+  'redownloadTaskContent':
+      'Esto eliminará la tarea de las completadas y la añadirá nuevamente como una nueva tarea',
 
   'clearFinished': 'Limpiar completados',
   'deleteAllFinishedTask': 'Eliminar todas las tareas completadas',
@@ -40,18 +42,22 @@ const Map<String, String> esES = {
   'deleteSelectedTask': 'Eliminar tareas seleccionadas',
   'deleteSelectedTaskContent': '¡Esta acción no se puede deshacer!',
   'pauseAll': 'Pausar todo',
-  'pauseAllContent': '¿Está seguro de que desea pausar todas las tareas activas?',
+  'pauseAllContent':
+      '¿Está seguro de que desea pausar todas las tareas activas?',
   'continue': 'Continuar',
   'resumeAll': 'Reanudar todo',
-  'resumeAllContent': '¿Está seguro de que desea reanudar todas las tareas activas?',
+  'resumeAllContent':
+      '¿Está seguro de que desea reanudar todas las tareas activas?',
   'redownloadSelected': 'Volver a descargar seleccionadas',
-  'redownloadSelectedContent': 'Estas tareas se eliminarán y se añadirán nuevamente como nuevas tareas',
+  'redownloadSelectedContent':
+      'Estas tareas se eliminarán y se añadirán nuevamente como nuevas tareas',
   'deleteDownloader': 'Eliminar servidor de descarga',
   'addDownloader': 'Añadir servidor',
   'addFailed': 'Error al añadir el servidor de descarga',
   'duplicateName': 'Nombre de descargador duplicado',
   'connectFailed': 'Conexión fallida',
-  'checkDownloader': 'Por favor, compruebe la dirección del servidor y los datos de inicio de sesión',
+  'checkDownloader':
+      'Por favor, compruebe la dirección del servidor y los datos de inicio de sesión',
 
   'requestErr': 'Error de solicitud',
   'request': 'Solicitud',
@@ -68,6 +74,32 @@ const Map<String, String> esES = {
   'nameAsc': 'Nombre de Z a A',
 
   'downloadSerevr': 'Servidores',
+  'serverSettings': 'Ajustes del servidor',
+  'editServer': 'Editar servidor',
+  'defaultServer': 'Servidor predeterminado',
+  'currentServer': 'Servidor actual',
+  'invalidServerName': 'Introduce un nombre de servidor',
+  'invalidServerUrl': 'Introduce una URL HTTP o HTTPS válida',
+  'noServers': 'Aún no hay servidores de descarga',
+  'noActiveTasks': 'No hay descargas activas',
+  'noFinishedTasks': 'No hay descargas completadas',
+  'stopped': 'Detenido',
+  'taskCount': '@count tareas',
+  'runningCount': '@count descargando',
+  'sortTasks': 'Ordenar',
+  'basicSettings': 'Básico',
+  'downloaderSettings': 'Descargador',
+  'taskPreferences': 'Preferencias de tareas',
+  'appearance': 'Apariencia',
+  'themeColor': 'Color de énfasis',
+  'retry': 'Reintentar',
+  'invalidNumber': 'Introduce un número válido',
+  'accentOrange': 'Naranja',
+  'accentBlue': 'Azul',
+  'accentGreen': 'Verde',
+  'accentViolet': 'Violeta',
+  'accentRose': 'Rosa',
+  'accentTeal': 'Turquesa',
   'add': 'Añadir',
   'setDefault': 'Establecer como predeterminado',
   'defaultActiveOrder': 'Orden predeterminado de tareas activas',
@@ -83,7 +115,8 @@ const Map<String, String> esES = {
   'light': 'Claro',
   'language': 'Idioma',
   'clearConfig': 'Borrar toda la configuración',
-  'clearConfigContent': 'Esto borrará todos los datos de BitFlow\nEsta acción no se puede deshacer',
+  'clearConfigContent':
+      'Esto borrará todos los datos de BitFlow\nEsta acción no se puede deshacer',
   'clear': 'Borrar',
   'type': 'Tipo',
   'name': 'Nombre',
@@ -110,7 +143,8 @@ const Map<String, String> esES = {
   'restartToApply': 'Reinicie la aplicación para aplicar los cambios',
   'ms': 'Milisegundos',
   's': 'Segundos',
-  'recommendFreq': 'Nota: el intervalo mínimo de actualización recomendado es de 1.5s (1500 ms)\nActualizar con demasiada frecuencia puede activar mecanismos de caché en algunos servidores de descarga',
+  'recommendFreq':
+      'Nota: el intervalo mínimo de actualización recomendado es de 1.5s (1500 ms)\nActualizar con demasiada frecuencia puede activar mecanismos de caché en algunos servidores de descarga',
 
   'addTaskFail': 'Error al añadir tarea',
   'invalidLink': 'Enlace no válido',
@@ -164,5 +198,6 @@ const Map<String, String> esES = {
   'configuration': 'Configuración',
   'advancedSettings': 'Configuración avanzada',
   'path': 'Ruta',
-  'pathTip': 'No es necesario especificar la ruta en la barra de direcciones. Si necesitas especificar una ruta, hazlo en la configuración avanzada.',
+  'pathTip':
+      'No es necesario especificar la ruta en la barra de direcciones. Si necesitas especificar una ruta, hazlo en la configuración avanzada.',
 };

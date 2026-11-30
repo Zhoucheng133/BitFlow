@@ -25,12 +25,14 @@ const Map<String, String> frFR = {
   'close': 'Fermer',
 
   'deleteThisTask': 'Supprimer cette tâche',
-  'deleteThisTaskContent': 'Êtes-vous sûr de vouloir supprimer cette tâche ? Cette action est irréversible !',
+  'deleteThisTaskContent':
+      'Êtes-vous sûr de vouloir supprimer cette tâche ? Cette action est irréversible !',
   'deleteFile': 'Supprimer le fichier',
   'deleteFileContent': 'Supprimer les fichiers avec cette tâche ?',
 
   'redownloadTask': 'Télécharger à nouveau la tâche',
-  'redownloadTaskContent': 'Cela retirera la tâche des tâches terminées et l’ajoutera à nouveau comme une nouvelle tâche',
+  'redownloadTaskContent':
+      'Cela retirera la tâche des tâches terminées et l’ajoutera à nouveau comme une nouvelle tâche',
 
   'clearFinished': 'Effacer les terminés',
   'deleteAllFinishedTask': 'Supprimer toutes les tâches terminées',
@@ -40,18 +42,22 @@ const Map<String, String> frFR = {
   'deleteSelectedTask': 'Supprimer les tâches sélectionnées',
   'deleteSelectedTaskContent': 'Cette action est irréversible !',
   'pauseAll': 'Tout mettre en pause',
-  'pauseAllContent': 'Êtes-vous sûr de vouloir mettre en pause toutes les tâches actives ?',
+  'pauseAllContent':
+      'Êtes-vous sûr de vouloir mettre en pause toutes les tâches actives ?',
   'continue': 'Continuer',
   'resumeAll': 'Tout reprendre',
-  'resumeAllContent': 'Êtes-vous sûr de vouloir reprendre toutes les tâches actives ?',
+  'resumeAllContent':
+      'Êtes-vous sûr de vouloir reprendre toutes les tâches actives ?',
   'redownloadSelected': 'Télécharger à nouveau la sélection',
-  'redownloadSelectedContent': 'Ces tâches seront supprimées et ajoutées à nouveau comme de nouvelles tâches',
+  'redownloadSelectedContent':
+      'Ces tâches seront supprimées et ajoutées à nouveau comme de nouvelles tâches',
   'deleteDownloader': 'Supprimer le serveur de téléchargement',
   'addDownloader': 'Ajouter un serveur',
   'addFailed': "Échec de l'ajout du serveur de téléchargement",
   'duplicateName': 'Nom de serveur dupliqué',
   'connectFailed': 'Échec de la connexion',
-  'checkDownloader': "Veuillez vérifier l'adresse du serveur et les informations de connexion",
+  'checkDownloader':
+      "Veuillez vérifier l'adresse du serveur et les informations de connexion",
 
   'requestErr': 'Erreur de requête',
   'request': 'Requête',
@@ -68,6 +74,32 @@ const Map<String, String> frFR = {
   'nameAsc': 'Nom de Z à A',
 
   'downloadSerevr': 'Serveurs',
+  'serverSettings': 'Paramètres du serveur',
+  'editServer': 'Modifier le serveur',
+  'defaultServer': 'Serveur par défaut',
+  'currentServer': 'Serveur actuel',
+  'invalidServerName': 'Saisissez un nom de serveur',
+  'invalidServerUrl': 'Saisissez une URL HTTP ou HTTPS valide',
+  'noServers': 'Aucun serveur de téléchargement',
+  'noActiveTasks': 'Aucun téléchargement actif',
+  'noFinishedTasks': 'Aucun téléchargement terminé',
+  'stopped': 'Arrêté',
+  'taskCount': '@count tâches',
+  'runningCount': '@count en cours',
+  'sortTasks': 'Trier',
+  'basicSettings': 'Général',
+  'downloaderSettings': 'Téléchargeur',
+  'taskPreferences': 'Préférences des tâches',
+  'appearance': 'Apparence',
+  'themeColor': 'Couleur d’accent',
+  'retry': 'Réessayer',
+  'invalidNumber': 'Saisissez un nombre valide',
+  'accentOrange': 'Orange',
+  'accentBlue': 'Bleu',
+  'accentGreen': 'Vert',
+  'accentViolet': 'Violet',
+  'accentRose': 'Rose',
+  'accentTeal': 'Turquoise',
   'add': 'Ajouter',
   'setDefault': 'Définir par défaut',
   'defaultActiveOrder': 'Ordre par défaut des tâches actives',
@@ -83,7 +115,8 @@ const Map<String, String> frFR = {
   'light': 'Clair',
   'language': 'Langue',
   'clearConfig': 'Effacer toute la configuration',
-  'clearConfigContent': 'Cela effacera toutes les données de BitFlow\nCette action est irréversible',
+  'clearConfigContent':
+      'Cela effacera toutes les données de BitFlow\nCette action est irréversible',
   'clear': 'Effacer',
   'type': 'Type',
   'name': 'Nom',
@@ -110,11 +143,13 @@ const Map<String, String> frFR = {
   'restartToApply': "Redémarrez l'application pour appliquer les modifications",
   'ms': 'Millisecondes',
   's': 'Secondes',
-  'recommendFreq': "Remarque : l'intervalle de mise à jour minimal recommandé est de 1,5s (1500 ms)\nUne mise à jour trop fréquente peut déclencher des mécanismes de cache sur certains serveurs de téléchargement",
+  'recommendFreq':
+      "Remarque : l'intervalle de mise à jour minimal recommandé est de 1,5s (1500 ms)\nUne mise à jour trop fréquente peut déclencher des mécanismes de cache sur certains serveurs de téléchargement",
 
   'addTaskFail': "Échec de l'ajout de la tâche",
   'invalidLink': 'Lien invalide',
-  'multiTaskTip': 'Pour ajouter plusieurs tâches, séparez-les par des sauts de ligne',
+  'multiTaskTip':
+      'Pour ajouter plusieurs tâches, séparez-les par des sauts de ligne',
   'fromTorrent': 'Ajouter une tâche à partir d’un torrent',
 
   'tasks': 'Tâches',
@@ -164,5 +199,6 @@ const Map<String, String> frFR = {
   'configuration': 'Configuration',
   'advancedSettings': 'Paramètres avancés',
   'path': 'Chemin',
-  'pathTip': "Le chemin n'a pas besoin d'être renseigné dans la barre d'adresse. Si vous devez spécifier un chemin, faites-le dans les paramètres avancés.",
+  'pathTip':
+      "Le chemin n'a pas besoin d'être renseigné dans la barre d'adresse. Si vous devez spécifier un chemin, faites-le dans les paramètres avancés.",
 };

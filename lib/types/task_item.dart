@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:bit_flow/components/dialogs.dart';
+import 'package:bit_flow/components/task_components/file_type_icon.dart';
 import 'package:bit_flow/getx/status_get.dart';
 import 'package:bit_flow/getx/store_get.dart';
 import 'package:bit_flow/service/aria.dart';
@@ -12,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart' as p;
 
-class FileItem{
+class FileItem {
   // 文件名称
   late String name;
   // 文件大小
@@ -25,22 +26,15 @@ class FileItem{
   FileItem(this.name, this.size, this.path, this.completeBytes);
 }
 
-enum TaskStatus{
-  download,
-  wait,
-  finish,
-  seeding,
-  pause,
-}
+enum TaskStatus { download, wait, finish, seeding, pause }
 
-class TaskItem{
-
-  final AriaService ariaService=Get.find();
-  final StatusGet statusGet=Get.find();
-  final StoreGet storeGet=Get.find();
-  final FuncsService funcsService=Get.find();
-  final QbitService qbitService=Get.find();
-  final TransmissionService transmissionService=Get.find();
+class TaskItem {
+  final AriaService ariaService = Get.find();
+  final StatusGet statusGet = Get.find();
+  final StoreGet storeGet = Get.find();
+  final FuncsService funcsService = Get.find();
+  final QbitService qbitService = Get.find();
+  final TransmissionService transmissionService = Get.find();
 
   @override
   bool operator ==(Object other) {
@@ -82,26 +76,26 @@ class TaskItem{
   late String? errorMessage;
 
   TaskItem({
-    required this.name, 
-    required this.size, 
-    required this.files, 
-    required this.status, 
-    required this.link, 
-    required this.path, 
-    required this.downloadSpeed, 
-    required this.uploadSpeed, 
-    required this.completeBytes, 
-    required this.id, 
-    required this.addTime, 
-    required this.uploaded, 
-    required this.type, 
-    required this.errorCode, 
-    required this.errorMessage
+    required this.name,
+    required this.size,
+    required this.files,
+    required this.status,
+    required this.link,
+    required this.path,
+    required this.downloadSpeed,
+    required this.uploadSpeed,
+    required this.completeBytes,
+    required this.id,
+    required this.addTime,
+    required this.uploaded,
+    required this.type,
+    required this.errorCode,
+    required this.errorMessage,
   });
 
-  bool selected=false;
+  bool selected = false;
 
-  String statusToText(TaskStatus status){
+  String statusToText(TaskStatus status) {
     switch (status) {
       case TaskStatus.download:
         return "downloading".tr;
@@ -116,13 +110,18 @@ class TaskItem{
     }
   }
 
-  String sizeString(int val, {bool useSpeed=false}){
+  String sizeString(int val, {bool useSpeed = false}) {
     try {
       if (val < 0) return 'Invalid value';
       const List<String> units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
-      int unitIndex = max(0, min(units.length - 1, (log(val) / log(1024)).floor()));
+      int unitIndex = max(
+        0,
+        min(units.length - 1, (log(val) / log(1024)).floor()),
+      );
       double value = val / pow(1024, unitIndex);
-      String formattedValue = value % 1 == 0 ? '$value' : value.toStringAsFixed(2);
+      String formattedValue = value % 1 == 0
+          ? '$value'
+          : value.toStringAsFixed(2);
       return '$formattedValue ${units[unitIndex]}${useSpeed ? "/s" : ""}';
     } catch (_) {
       return '0 B${useSpeed ? "/s" : ""}';
@@ -149,12 +148,12 @@ class TaskItem{
     }
   }
 
-  String calTime(){
-    if(status==TaskStatus.seeding){
+  String calTime() {
+    if (status == TaskStatus.seeding) {
       return "seeding".tr;
     }
     try {
-      int sec=((size-completeBytes)/downloadSpeed).round();
+      int sec = ((size - completeBytes) / downloadSpeed).round();
       return formatDuration(sec);
     } catch (_) {
       return "/";
@@ -168,8 +167,8 @@ class TaskItem{
     return percent.clamp(0.0, 1.0);
   }
 
-  String? addTimeGet(){
-    if(addTime==null){
+  String? addTimeGet() {
+    if (addTime == null) {
       return null;
     }
     DateTime date = DateTime.fromMillisecondsSinceEpoch(addTime! * 1000);
@@ -179,11 +178,9 @@ class TaskItem{
   // 显示任务信息
   Future<void> showTaskInfo(BuildContext context) async {
     await showDialog(
-      context: context, 
-      builder: (context)=>AlertDialog(
-        title: Text(
-          "taskInfo".tr,
-        ),
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text("taskInfo".tr),
         content: SizedBox(
           width: 300,
           child: Column(
@@ -195,214 +192,205 @@ class TaskItem{
                     width: 90,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        'taskName'.tr,
-                      )
-                    )
+                      child: Text('taskName'.tr),
+                    ),
                   ),
                   Expanded(
                     child: Text(
                       name,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                    )
-                  )
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(height: 5),
               Row(
                 children: [
                   SizedBox(
                     width: 90,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        'downloadPath'.tr,
-                      )
-                    )
+                      child: Text('downloadPath'.tr),
+                    ),
                   ),
                   Expanded(
                     child: Text(
                       p.dirname(path),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                    )
-                  )
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(height: 5),
               Row(
                 children: [
                   SizedBox(
                     width: 90,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        'size'.tr,
-                      )
-                    )
+                      child: Text('size'.tr),
+                    ),
                   ),
                   Expanded(
                     child: Text(
                       sizeString(size),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                    )
-                  )
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(height: 5),
               Row(
                 children: [
                   SizedBox(
                     width: 90,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        'finishedSize'.tr,
-                      )
-                    )
+                      child: Text('finishedSize'.tr),
+                    ),
                   ),
                   Expanded(
                     child: Text(
                       sizeString(completeBytes),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                    )
-                  )
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(height: 5),
               Row(
                 children: [
                   SizedBox(
                     width: 90,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        'uploadedSize'.tr,
-                      )
-                    )
+                      child: Text('uploadedSize'.tr),
+                    ),
                   ),
                   Expanded(
                     child: Text(
                       sizeString(uploaded),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                    )
-                  )
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 5,),
+              const SizedBox(height: 5),
               Row(
                 children: [
                   SizedBox(
                     width: 90,
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        'status'.tr,
-                      )
-                    )
+                      child: Text('status'.tr),
+                    ),
                   ),
                   Expanded(
                     child: Text(
                       statusToText(status),
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                    )
-                  )
-                ],
-              ),
-              if(errorCode!='0' && errorCode!=null) const SizedBox(height: 5,),
-              if(errorCode!='0' && errorCode!=null) Row(
-                children: [
-                  SizedBox(
-                    width: 90,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        'errCode'.tr,
-                      )
-                    )
+                    ),
                   ),
-                  Expanded(
-                    child: Text(
-                      errorCode??"",
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                    )
-                  )
                 ],
               ),
-              if(errorCode!='0' && errorCode!=null) const SizedBox(height: 5,),
-              if(errorCode!='0' && errorCode!=null) Row(
-                children: [
-                  SizedBox(
-                    width: 90,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
+              if (errorCode != '0' && errorCode != null)
+                const SizedBox(height: 5),
+              if (errorCode != '0' && errorCode != null)
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 90,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text('errCode'.tr),
+                      ),
+                    ),
+                    Expanded(
                       child: Text(
-                        'errInfo'.tr,
-                      )
-                    )
-                  ),
-                  Expanded(
-                    child: Text(
-                      errorMessage??"",
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                    )
-                  )
-                ],
-              ),
+                        errorCode ?? "",
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              if (errorCode != '0' && errorCode != null)
+                const SizedBox(height: 5),
+              if (errorCode != '0' && errorCode != null)
+                Row(
+                  children: [
+                    SizedBox(
+                      width: 90,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text('errInfo'.tr),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        errorMessage ?? "",
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
             ],
           ),
         ),
         actions: [
           TextButton(
-            onPressed: (){
+            onPressed: () {
               Navigator.pop(context);
               showFiles(context);
-            }, 
-            child: Text('fileList'.tr)
+            },
+            child: Text('fileList'.tr),
           ),
           ElevatedButton(
-            onPressed: ()=>Navigator.pop(context),
-            child: Text('close'.tr)
-          )
+            onPressed: () => Navigator.pop(context),
+            child: Text('close'.tr),
+          ),
         ],
-      )
+      ),
     );
   }
-  
+
   // 显示文件
   Future<void> showFiles(BuildContext context) async {
-    if(type==StoreType.qbit){
-      files=(await qbitService.getFiles(storeGet.servers[statusGet.sevrerIndex.value], id))??[];
+    if (type == StoreType.qbit) {
+      files =
+          (await qbitService.getFiles(
+            storeGet.servers[statusGet.sevrerIndex.value],
+            id,
+          )) ??
+          [];
     }
-    if(context.mounted){
+    if (context.mounted) {
       showDialog(
-        context: context, 
-        builder: (context)=>AlertDialog(
-          title: Text(
-            'fileList'.tr,
-          ),
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text('fileList'.tr),
           content: SizedBox(
             width: 400,
             child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: 400
-              ),
+              constraints: BoxConstraints(maxHeight: 400),
               child: ListView.builder(
                 itemCount: files.length,
-                itemBuilder: (context, index)=>Padding(
+                itemBuilder: (context, index) => Padding(
                   padding: const EdgeInsets.symmetric(vertical: 5),
                   child: Tooltip(
                     message: files[index].name,
                     waitDuration: const Duration(seconds: 1),
                     child: Row(
                       children: [
+                        FileTypeIcon(files[index].name, size: 32),
+                        const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             files[index].name,
@@ -410,22 +398,20 @@ class TaskItem{
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const SizedBox(width: 10,),
-                        Text(
-                          sizeString(files[index].size),
-                        )
+                        const SizedBox(width: 10),
+                        Text(sizeString(files[index].size)),
                       ],
                     ),
                   ),
-                )
+                ),
               ),
             ),
           ),
           actions: [
             ElevatedButton(
-              onPressed: ()=>Navigator.pop(context),
-              child: Text('close'.tr)
-            )
+              onPressed: () => Navigator.pop(context),
+              child: Text('close'.tr),
+            ),
           ],
         ),
       );
@@ -433,32 +419,54 @@ class TaskItem{
   }
 
   // 删除已完成的任务
-  Future<void> delFinishedTask({bool delFile=false}) async {
+  Future<void> delFinishedTask({bool delFile = false}) async {
     switch (type) {
       case StoreType.aria:
-        await ariaService.delFinishedTask(id, storeGet.servers[statusGet.sevrerIndex.value]);
+        await ariaService.delFinishedTask(
+          id,
+          storeGet.servers[statusGet.sevrerIndex.value],
+        );
         break;
       case StoreType.qbit:
-        await qbitService.delFinishedTask(storeGet.servers[statusGet.sevrerIndex.value], id, delFile: delFile);
+        await qbitService.delFinishedTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          id,
+          delFile: delFile,
+        );
         break;
       case StoreType.transmission:
-        await transmissionService.delFinishedTask(storeGet.servers[statusGet.sevrerIndex.value], [id], delFile: delFile);
+        await transmissionService.delFinishedTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          [id],
+          delFile: delFile,
+        );
         break;
     }
     funcsService.getTasks();
   }
 
   // 删除活跃中的任务
-  Future<void> delActiveTask({bool delFile=false}) async {
+  Future<void> delActiveTask({bool delFile = false}) async {
     switch (type) {
       case StoreType.aria:
-        await ariaService.delActiveTask(id, storeGet.servers[statusGet.sevrerIndex.value]);
+        await ariaService.delActiveTask(
+          id,
+          storeGet.servers[statusGet.sevrerIndex.value],
+        );
         break;
       case StoreType.qbit:
-        await qbitService.delActiveTask(storeGet.servers[statusGet.sevrerIndex.value], id, delFile: delFile);
+        await qbitService.delActiveTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          id,
+          delFile: delFile,
+        );
         break;
       case StoreType.transmission:
-        await transmissionService.delActiveTask(storeGet.servers[statusGet.sevrerIndex.value], [id], delFile: delFile);
+        await transmissionService.delActiveTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          [id],
+          delFile: delFile,
+        );
         break;
     }
     funcsService.getTasks();
@@ -466,17 +474,27 @@ class TaskItem{
 
   // 删除任务【总】
   Future<void> delTask(BuildContext context) async {
-    bool confirm=await showConfirmDialog(context, "deleteThisTask".tr, "deleteThisTaskContent".tr, okText: 'delete'.tr);
-    bool delFile=false;
-    if(confirm){
-      if(type==StoreType.qbit || type==StoreType.transmission){
-        if(context.mounted){
-          delFile=await showConfirmDialog(context, "deleteFile".tr, "deleteFileContent".tr, okText: 'delete'.tr);
+    bool confirm = await showConfirmDialog(
+      context,
+      "deleteThisTask".tr,
+      "deleteThisTaskContent".tr,
+      okText: 'delete'.tr,
+    );
+    bool delFile = false;
+    if (confirm) {
+      if (type == StoreType.qbit || type == StoreType.transmission) {
+        if (context.mounted) {
+          delFile = await showConfirmDialog(
+            context,
+            "deleteFile".tr,
+            "deleteFileContent".tr,
+            okText: 'delete'.tr,
+          );
         }
       }
-      if(status==TaskStatus.finish){
+      if (status == TaskStatus.finish) {
         delFinishedTask(delFile: delFile);
-      }else{
+      } else {
         delActiveTask(delFile: delFile);
       }
     }
@@ -484,11 +502,16 @@ class TaskItem{
 
   // 重新下载任务(针对已停止的任务)
   Future<void> reDownload(BuildContext context) async {
-    if(status!=TaskStatus.finish){
+    if (status != TaskStatus.finish) {
       return;
     }
-    bool confirm=await showConfirmDialog(context, "redownloadTask".tr, "redownloadTaskContent".tr, okText: 'redownload'.tr);
-    if(confirm){
+    bool confirm = await showConfirmDialog(
+      context,
+      "redownloadTask".tr,
+      "redownloadTaskContent".tr,
+      okText: 'redownload'.tr,
+    );
+    if (confirm) {
       await delFinishedTask(delFile: true);
       funcsService.addTaskHandler(link);
       funcsService.getTasks();
@@ -499,13 +522,22 @@ class TaskItem{
   Future<void> pauseTask() async {
     switch (type) {
       case StoreType.aria:
-        await ariaService.pauseTask(id, storeGet.servers[statusGet.sevrerIndex.value]);
+        await ariaService.pauseTask(
+          id,
+          storeGet.servers[statusGet.sevrerIndex.value],
+        );
         break;
       case StoreType.qbit:
-        await qbitService.pauseTask(storeGet.servers[statusGet.sevrerIndex.value], id);
+        await qbitService.pauseTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          id,
+        );
         break;
       case StoreType.transmission:
-        await transmissionService.pauseTask(storeGet.servers[statusGet.sevrerIndex.value], [id]);
+        await transmissionService.pauseTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          [id],
+        );
         break;
     }
     funcsService.getTasks();
@@ -515,16 +547,24 @@ class TaskItem{
   Future<void> continueTask() async {
     switch (type) {
       case StoreType.aria:
-        await ariaService.continueTask(id, storeGet.servers[statusGet.sevrerIndex.value]);
+        await ariaService.continueTask(
+          id,
+          storeGet.servers[statusGet.sevrerIndex.value],
+        );
         break;
       case StoreType.qbit:
-        await qbitService.continueTask(storeGet.servers[statusGet.sevrerIndex.value], id);
+        await qbitService.continueTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          id,
+        );
         break;
       case StoreType.transmission:
-        await transmissionService.continueTask(storeGet.servers[statusGet.sevrerIndex.value], [id]);
+        await transmissionService.continueTask(
+          storeGet.servers[statusGet.sevrerIndex.value],
+          [id],
+        );
         break;
     }
     funcsService.getTasks();
   }
-  
 }

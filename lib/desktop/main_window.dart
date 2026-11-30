@@ -23,8 +23,8 @@ class MainWindow extends StatefulWidget {
 }
 
 class _MainWindowState extends State<MainWindow> with WindowListener {
-  bool isMax=false;
-  final FuncsService funcsService=Get.find();
+  bool isMax = false;
+  final FuncsService funcsService = Get.find();
 
   Future<void> initHotKey(BuildContext context) async {
     HotKey hotKey = HotKey(
@@ -34,18 +34,18 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
     );
     await hotKeyManager.register(
       hotKey,
-      keyDownHandler: (hotKey) => addTaskDialog(context)
+      keyDownHandler: (hotKey) => addTaskDialog(context),
     );
   }
 
   @override
   void initState() {
     super.initState();
-    sidebarWidth=storeGet.sidebarWidth.value;
+    sidebarWidth = storeGet.sidebarWidth.value.clamp(184.0, 300.0);
     windowManager.addListener(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       funcsService.init(context);
-      if(Platform.isWindows){
+      if (Platform.isWindows) {
         initHotKey(context);
       }
     });
@@ -58,7 +58,7 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
   @override
   void dispose() {
     windowManager.removeListener(this);
-    if(Platform.isWindows){
+    if (Platform.isWindows) {
       disposeHotKey();
     }
     super.dispose();
@@ -68,7 +68,7 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
   void onWindowMaximize() {
     super.onWindowMaximize();
     setState(() {
-      isMax=true;
+      isMax = true;
     });
   }
 
@@ -76,14 +76,14 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
   void onWindowUnmaximize() {
     super.onWindowUnmaximize();
     setState(() {
-      isMax=false;
+      isMax = false;
     });
   }
 
-  final StoreGet storeGet=Get.find();
-  final StatusGet statusGet=Get.find();
+  final StoreGet storeGet = Get.find();
+  final StatusGet statusGet = Get.find();
 
-  double sidebarWidth=150.0;
+  late double sidebarWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -95,25 +95,42 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
             child: Row(
               children: [
                 Expanded(child: DragToMoveArea(child: Container())),
-                if(Platform.isWindows) Row(
-                  children: [
-                    WindowCaptionButton.minimize(
-                      onPressed: windowManager.minimize,
-                      brightness: Theme.of(context).brightness==Brightness.dark ? Brightness.dark : Brightness.light,
-                    ),
-                    isMax ? WindowCaptionButton.unmaximize(
-                      onPressed: windowManager.unmaximize,
-                      brightness: Theme.of(context).brightness==Brightness.dark ? Brightness.dark : Brightness.light,
-                    ) : WindowCaptionButton.maximize(
-                      onPressed: windowManager.maximize,
-                      brightness: Theme.of(context).brightness==Brightness.dark ? Brightness.dark : Brightness.light,
-                    ),
-                    WindowCaptionButton.close(
-                      onPressed: windowManager.close,
-                      brightness: Theme.of(context).brightness==Brightness.dark ? Brightness.dark : Brightness.light,
-                    ),
-                  ]
-                )
+                if (Platform.isWindows)
+                  Row(
+                    children: [
+                      WindowCaptionButton.minimize(
+                        onPressed: windowManager.minimize,
+                        brightness:
+                            Theme.of(context).brightness == Brightness.dark
+                            ? Brightness.dark
+                            : Brightness.light,
+                      ),
+                      isMax
+                          ? WindowCaptionButton.unmaximize(
+                              onPressed: windowManager.unmaximize,
+                              brightness:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? Brightness.dark
+                                  : Brightness.light,
+                            )
+                          : WindowCaptionButton.maximize(
+                              onPressed: windowManager.maximize,
+                              brightness:
+                                  Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? Brightness.dark
+                                  : Brightness.light,
+                            ),
+                      WindowCaptionButton.close(
+                        onPressed: windowManager.close,
+                        brightness:
+                            Theme.of(context).brightness == Brightness.dark
+                            ? Brightness.dark
+                            : Brightness.light,
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -122,44 +139,52 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
               children: [
                 Row(
                   children: [
-                    SizedBox(
-                      width: sidebarWidth,
-                      child: Sidebar(),
-                    ),
+                    SizedBox(width: sidebarWidth, child: Sidebar()),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.only(right: 10, bottom: 10, top: 5),
+                        padding: const EdgeInsets.only(
+                          right: 12,
+                          bottom: 12,
+                          top: 2,
+                        ),
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Theme.of(context).brightness==Brightness.dark ? Colors.grey[850] : Colors.white,
-                            borderRadius: BorderRadius.circular(10)
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.surfaceContainerLow,
+                            border: Border.all(
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.outlineVariant,
+                            ),
+                            borderRadius: BorderRadius.circular(20),
                           ),
                           child: Padding(
-                            padding: const EdgeInsets.all(15),
-                            child: Obx(()=>
-                              IndexedStack(
+                            padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                            child: Obx(
+                              () => IndexedStack(
                                 index: statusGet.page.value.index,
                                 children: [
                                   DownloadPage(),
                                   FinishPage(),
-                                  SettingsPage()
+                                  SettingsPage(),
                                 ],
                               ),
-                            )
+                            ),
                           ),
                         ),
-                      )
-                    )
+                      ),
+                    ),
                   ],
                 ),
                 Transform.translate(
-                  offset: Offset(sidebarWidth-5, 0),
+                  offset: Offset(sidebarWidth - 5, 0),
                   child: GestureDetector(
                     behavior: HitTestBehavior.translucent,
                     onHorizontalDragUpdate: (details) {
                       setState(() {
                         sidebarWidth += details.delta.dx;
-                        sidebarWidth = sidebarWidth.clamp(150, 300);
+                        sidebarWidth = sidebarWidth.clamp(184, 300);
                       });
                     },
                     onHorizontalDragEnd: (details) {
@@ -167,149 +192,166 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
                     },
                     child: MouseRegion(
                       cursor: SystemMouseCursors.resizeLeftRight,
-                      child: Container(
-                        width: 10,
-                        color: Colors.transparent,
-                      ),
+                      child: Container(width: 10, color: Colors.transparent),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          Platform.isMacOS ? PlatformMenuBar(
-            menus: [
-              PlatformMenu(
-                label: "BitFlow", 
-                menus: [
-                  PlatformMenuItemGroup(
-                    members: [
-                      PlatformMenuItem(
-                        label: "${'about'.tr} BitFlow",
-                        onSelected: ()=>showAbout(context)
-                      )
-                    ]
-                  ),
-                  PlatformMenuItemGroup(
-                    members: [
-                      PlatformMenuItem(
-                        label: "settings".tr,
-                        shortcut: const SingleActivator(
-                          LogicalKeyboardKey.comma,
-                          meta: true,
+          Platform.isMacOS
+              ? PlatformMenuBar(
+                  menus: [
+                    PlatformMenu(
+                      label: "BitFlow",
+                      menus: [
+                        PlatformMenuItemGroup(
+                          members: [
+                            PlatformMenuItem(
+                              label: "${'about'.tr} BitFlow",
+                              onSelected: () => showAbout(context),
+                            ),
+                          ],
                         ),
-                        onSelected: (){
-                          statusGet.page.value=Pages.settings;
-                        }
-                      ),
-                    ]
-                  ),
-                  const PlatformMenuItemGroup(
-                    members: [
-                      PlatformProvidedMenuItem(
-                        enabled: true,
-                        type: PlatformProvidedMenuItemType.hide,
-                      ),
-                      PlatformProvidedMenuItem(
-                        enabled: true,
-                        type: PlatformProvidedMenuItemType.quit,
-                      ),
-                    ]
-                  )
-                ]
-              ),
-              PlatformMenu(
-                label: 'task'.tr, 
-                menus: [
-                  PlatformMenuItem(
-                    label: 'addTask'.tr,
-                    onSelected: ()=>addTaskDialog(context),
-                    shortcut: const SingleActivator(
-                      LogicalKeyboardKey.keyN,
-                      meta: true,
+                        PlatformMenuItemGroup(
+                          members: [
+                            PlatformMenuItem(
+                              label: "settings".tr,
+                              shortcut: const SingleActivator(
+                                LogicalKeyboardKey.comma,
+                                meta: true,
+                              ),
+                              onSelected: () {
+                                statusGet.settingsTab.value = 0;
+                                statusGet.page.value = Pages.settings;
+                              },
+                            ),
+                          ],
+                        ),
+                        const PlatformMenuItemGroup(
+                          members: [
+                            PlatformProvidedMenuItem(
+                              enabled: true,
+                              type: PlatformProvidedMenuItemType.hide,
+                            ),
+                            PlatformProvidedMenuItem(
+                              enabled: true,
+                              type: PlatformProvidedMenuItemType.quit,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ),
-                  PlatformMenuItem(
-                    label: 'ok'.tr,
-                    onSelected: (){},
-                    shortcut: const SingleActivator(
-                      LogicalKeyboardKey.enter,
+                    PlatformMenu(
+                      label: 'task'.tr,
+                      menus: [
+                        PlatformMenuItem(
+                          label: 'addTask'.tr,
+                          onSelected: () => addTaskDialog(context),
+                          shortcut: const SingleActivator(
+                            LogicalKeyboardKey.keyN,
+                            meta: true,
+                          ),
+                        ),
+                        PlatformMenuItem(
+                          label: 'ok'.tr,
+                          onSelected: () {},
+                          shortcut: const SingleActivator(
+                            LogicalKeyboardKey.enter,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ]
-              ),
-              PlatformMenu(
-                label: 'pages'.tr,
-                menus: [
-                  PlatformMenuItem(
-                    label: 'active'.tr,
-                    onSelected: ()=>statusGet.page.value=Pages.active,
-                    shortcut: const SingleActivator(
-                      LogicalKeyboardKey.digit1,
-                      meta: true,
+                    PlatformMenu(
+                      label: 'pages'.tr,
+                      menus: [
+                        PlatformMenuItem(
+                          label: 'active'.tr,
+                          onSelected: () => statusGet.page.value = Pages.active,
+                          shortcut: const SingleActivator(
+                            LogicalKeyboardKey.digit1,
+                            meta: true,
+                          ),
+                        ),
+                        PlatformMenuItem(
+                          label: 'finished'.tr,
+                          onSelected: () => statusGet.page.value = Pages.finish,
+                          shortcut: const SingleActivator(
+                            LogicalKeyboardKey.digit2,
+                            meta: true,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  PlatformMenuItem(
-                    label: 'finished'.tr,
-                    onSelected: ()=>statusGet.page.value=Pages.finish,
-                    shortcut: const SingleActivator(
-                      LogicalKeyboardKey.digit2,
-                      meta: true,
+                    PlatformMenu(
+                      label: "edit".tr,
+                      menus: [
+                        PlatformMenuItem(
+                          label: "copy".tr,
+                          onSelected: () {
+                            final focusedContext =
+                                FocusManager.instance.primaryFocus?.context;
+                            if (focusedContext != null) {
+                              Actions.invoke(
+                                focusedContext,
+                                CopySelectionTextIntent.copy,
+                              );
+                            }
+                          },
+                        ),
+                        PlatformMenuItem(
+                          label: "paste".tr,
+                          onSelected: () {
+                            final focusedContext =
+                                FocusManager.instance.primaryFocus?.context;
+                            if (focusedContext != null) {
+                              Actions.invoke(
+                                focusedContext,
+                                const PasteTextIntent(
+                                  SelectionChangedCause.keyboard,
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                        PlatformMenuItem(
+                          label: "selectAll".tr,
+                          onSelected: () {
+                            final focusedContext =
+                                FocusManager.instance.primaryFocus?.context;
+                            if (focusedContext != null) {
+                              Actions.invoke(
+                                focusedContext,
+                                const SelectAllTextIntent(
+                                  SelectionChangedCause.keyboard,
+                                ),
+                              );
+                            }
+                          },
+                        ),
+                      ],
                     ),
-                  )
-                ]
-              ),
-              PlatformMenu(
-                label: "edit".tr,
-                menus: [
-                  PlatformMenuItem(
-                    label: "copy".tr,
-                    onSelected: (){
-                      final focusedContext = FocusManager.instance.primaryFocus?.context;
-                      if (focusedContext != null) {
-                        Actions.invoke(focusedContext, CopySelectionTextIntent.copy);
-                      }
-                    }
-                  ),
-                  PlatformMenuItem(
-                    label: "paste".tr,
-                    onSelected: (){
-                      final focusedContext = FocusManager.instance.primaryFocus?.context;
-                      if (focusedContext != null) {
-                        Actions.invoke(focusedContext, const PasteTextIntent(SelectionChangedCause.keyboard));
-                      }
-                    },
-                  ),
-                  PlatformMenuItem(
-                    label: "selectAll".tr,
-                    onSelected: (){
-                      final focusedContext = FocusManager.instance.primaryFocus?.context;
-                      if (focusedContext != null) {
-                        Actions.invoke(focusedContext, const SelectAllTextIntent(SelectionChangedCause.keyboard));
-                      }
-                    }
-                  )
-                ]
-              ),
-              PlatformMenu(
-                label: "window".tr, 
-                menus: [
-                  const PlatformMenuItemGroup(
-                    members: [
-                      PlatformProvidedMenuItem(
-                        enabled: true,
-                        type: PlatformProvidedMenuItemType.minimizeWindow,
-                      ),
-                      PlatformProvidedMenuItem(
-                        enabled: true,
-                        type: PlatformProvidedMenuItemType.toggleFullScreen,
-                      )
-                    ]
-                  )
-                ]
-              )
-            ]
-          ) : Container()
+                    PlatformMenu(
+                      label: "window".tr,
+                      menus: [
+                        const PlatformMenuItemGroup(
+                          members: [
+                            PlatformProvidedMenuItem(
+                              enabled: true,
+                              type: PlatformProvidedMenuItemType.minimizeWindow,
+                            ),
+                            PlatformProvidedMenuItem(
+                              enabled: true,
+                              type:
+                                  PlatformProvidedMenuItemType.toggleFullScreen,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                )
+              : Container(),
         ],
       ),
     );

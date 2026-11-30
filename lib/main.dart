@@ -28,27 +28,27 @@ import 'package:window_manager/window_manager.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final theme=Get.put(ThemeGet());
-  final status=Get.put(StatusGet());
+  final theme = Get.put(ThemeGet());
+  final status = Get.put(StatusGet());
   Get.put(TransmissionService());
   Get.put(AriaService());
   Get.put(QbitService());
-  final store=Get.put(StoreGet());
+  final store = Get.put(StoreGet());
   await store.init();
   Get.put(FuncsService());
   await status.initLang();
   await theme.init();
-  if(isDesktop()){
+  if (isDesktop()) {
     await windowManager.ensureInitialized();
     await hotKeyManager.unregisterAll();
     WindowOptions windowOptions = WindowOptions(
-      size: Size(850, 650),
+      size: Size(1080, 740),
       minimumSize: Size(850, 650),
       center: true,
       backgroundColor: Colors.transparent,
       skipTaskbar: false,
       titleBarStyle: TitleBarStyle.hidden,
-      title: "BitFlow"
+      title: "BitFlow",
     );
     windowManager.waitUntilReadyToShow(windowOptions, () async {
       await windowManager.show();
@@ -82,8 +82,8 @@ class MainTranslations extends Translations {
 }
 
 class _MainAppState extends State<MainApp> {
-  final ThemeGet themeGet=Get.find();
-  final StatusGet statusGet=Get.find();
+  final ThemeGet themeGet = Get.find();
+  final StatusGet statusGet = Get.find();
 
   bool? phoneLike;
 
@@ -91,7 +91,7 @@ class _MainAppState extends State<MainApp> {
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    if(Platform.isIOS || Platform.isAndroid){
+    if (Platform.isIOS || Platform.isAndroid) {
       final size = MediaQuery.sizeOf(context);
       final shortestSide = size.shortestSide;
 
@@ -105,60 +105,48 @@ class _MainAppState extends State<MainApp> {
   }
 
   Future<void> applyOrientation(bool isPhoneLike) async {
-    if(Platform.isIOS || Platform.isAndroid){
-      try{
-        if(phoneLike==true){
+    if (Platform.isIOS || Platform.isAndroid) {
+      try {
+        if (phoneLike == true) {
           await SystemChrome.setPreferredOrientations([
             DeviceOrientation.portraitUp,
             DeviceOrientation.portraitDown,
           ]);
-        }else if(Platform.isAndroid){
+        } else if (Platform.isAndroid) {
           await SystemChrome.setPreferredOrientations([
             DeviceOrientation.portraitUp,
             DeviceOrientation.portraitDown,
             DeviceOrientation.landscapeLeft,
-            DeviceOrientation.landscapeRight
+            DeviceOrientation.landscapeRight,
           ]);
         }
-      }catch(_){}
+      } catch (_) {}
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final Brightness brightness = MediaQuery.of(context).platformBrightness;
-    themeGet.darkModeHandler(brightness==Brightness.dark);
-
     return Obx(
-      ()=> GetMaterialApp(
-        translations: MainTranslations(), 
+      () => GetMaterialApp(
+        translations: MainTranslations(),
         debugShowCheckedModeBanner: false,
         localizationsDelegates: [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate
+          GlobalCupertinoLocalizations.delegate,
         ],
-        locale: statusGet.lang.value.locale, 
-        supportedLocales: supportedLocales.map((item)=>item.locale).toList(),
-        theme: ThemeData(
-          brightness: themeGet.darkMode.value ? Brightness.dark : Brightness.light,
-          fontFamily: 'PuHui', 
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: Colors.orange,
-            brightness: themeGet.darkMode.value ? Brightness.dark : Brightness.light,
-          ),
-          textTheme: themeGet.darkMode.value ? ThemeData.dark().textTheme.apply(
-            fontFamily: 'PuHui',
-            bodyColor: Colors.white,
-            displayColor: Colors.white,
-          ) : ThemeData.light().textTheme.apply(
-            fontFamily: 'PuHui',
-          ),
-          listTileTheme: Theme.of(context).listTileTheme.copyWith(
-            mouseCursor: WidgetStateProperty.all(SystemMouseCursors.basic),
-          ),
+        locale: statusGet.lang.value.locale,
+        supportedLocales: supportedLocales.map((item) => item.locale).toList(),
+        theme: buildAppTheme(
+          ThemeGet.accents[themeGet.accentIndex.value],
+          Brightness.light,
         ),
-        home: isDesktop() ?  MainWindow() : MainView()
+        darkTheme: buildAppTheme(
+          ThemeGet.accents[themeGet.accentIndex.value],
+          Brightness.dark,
+        ),
+        themeMode: themeGet.mode,
+        home: isDesktop() ? MainWindow() : MainView(),
       ),
     );
   }

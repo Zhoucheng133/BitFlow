@@ -25,12 +25,14 @@ const Map<String, String> enUS = {
   'close': 'Close',
 
   'deleteThisTask': 'Delete This Task',
-  'deleteThisTaskContent': 'Are you sure you want to delete this task? This action cannot be undone!',
+  'deleteThisTaskContent':
+      'Are you sure you want to delete this task? This action cannot be undone!',
   'deleteFile': 'Delete File',
   'deleteFileContent': 'Delete the files along with this task?',
 
   'redownloadTask': 'Re-download Task',
-  'redownloadTaskContent': 'This will remove the task from completed tasks and add it again as a new task',
+  'redownloadTaskContent':
+      'This will remove the task from completed tasks and add it again as a new task',
 
   'clearFinished': 'Clear Completed',
   'deleteAllFinishedTask': 'Delete All Completed Tasks',
@@ -45,7 +47,8 @@ const Map<String, String> enUS = {
   'resumeAll': 'Resume All',
   'resumeAllContent': 'Are you sure you want to resume all active tasks?',
   'redownloadSelected': 'Re-download Selected Tasks',
-  'redownloadSelectedContent': 'These tasks will be deleted and re-added as new tasks',
+  'redownloadSelectedContent':
+      'These tasks will be deleted and re-added as new tasks',
   'deleteDownloader': 'Delete Download Server',
   'addDownloader': 'Add Server',
   'addFailed': 'Failed to Add Download Server',
@@ -68,6 +71,32 @@ const Map<String, String> enUS = {
   'nameAsc': 'Name Z to A',
 
   'downloadSerevr': 'Servers',
+  'serverSettings': 'Server settings',
+  'editServer': 'Edit server',
+  'defaultServer': 'Default server',
+  'currentServer': 'Current server',
+  'invalidServerName': 'Enter a server name',
+  'invalidServerUrl': 'Enter a valid HTTP or HTTPS URL',
+  'noServers': 'No download servers yet',
+  'noActiveTasks': 'No active downloads',
+  'noFinishedTasks': 'No completed downloads',
+  'stopped': 'Stopped',
+  'taskCount': '@count tasks',
+  'runningCount': '@count downloading',
+  'sortTasks': 'Sort tasks',
+  'basicSettings': 'Basic',
+  'downloaderSettings': 'Downloader',
+  'taskPreferences': 'Task preferences',
+  'appearance': 'Appearance',
+  'themeColor': 'Accent color',
+  'retry': 'Retry',
+  'invalidNumber': 'Enter a valid number',
+  'accentOrange': 'Orange',
+  'accentBlue': 'Blue',
+  'accentGreen': 'Green',
+  'accentViolet': 'Violet',
+  'accentRose': 'Rose',
+  'accentTeal': 'Teal',
   'add': 'Add',
   'setDefault': 'Set as Default',
   'defaultActiveOrder': 'Default Active Task Order',
@@ -83,7 +112,8 @@ const Map<String, String> enUS = {
   'light': 'Light',
   'language': 'Language',
   'clearConfig': 'Clear All Configuration',
-  'clearConfigContent': 'This will clear all BitFlow data\nThis action cannot be undone',
+  'clearConfigContent':
+      'This will clear all BitFlow data\nThis action cannot be undone',
   'clear': 'Clear',
   'type': 'Type',
   'name': 'Name',
@@ -110,7 +140,8 @@ const Map<String, String> enUS = {
   'restartToApply': 'Restart the app to apply changes',
   'ms': 'Milliseconds',
   's': 'Seconds',
-  'recommendFreq': 'Note: the recommended minimum update interval is 1.5s (1500 ms)\nUpdating too frequently may trigger cache mechanisms on some download servers',
+  'recommendFreq':
+      'Note: the recommended minimum update interval is 1.5s (1500 ms)\nUpdating too frequently may trigger cache mechanisms on some download servers',
 
   'addTaskFail': 'Failed to Add Task',
   'invalidLink': 'Invalid Link',
@@ -164,5 +195,6 @@ const Map<String, String> enUS = {
   'configuration': 'Config',
   'advancedSettings': 'Advanced Settings',
   'path': 'Path',
-  'pathTip': 'The path is not needed in the address bar. If you need to specify a path, configure it in advanced settings.',
+  'pathTip':
+      'The path is not needed in the address bar. If you need to specify a path, configure it in advanced settings.',
 };

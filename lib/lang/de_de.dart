@@ -25,33 +25,39 @@ const Map<String, String> deDE = {
   'close': 'Schließen',
 
   'deleteThisTask': 'Diese Aufgabe löschen',
-  'deleteThisTaskContent': 'Möchten Sie diese Aufgabe wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden!',
+  'deleteThisTaskContent':
+      'Möchten Sie diese Aufgabe wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden!',
   'deleteFile': 'Datei löschen',
   'deleteFileContent': 'Dateien zusammen mit dieser Aufgabe löschen?',
 
   'redownloadTask': 'Aufgabe erneut herunterladen',
-  'redownloadTaskContent': 'Dies entfernt die Aufgabe aus den abgeschlossenen Aufgaben und fügt sie als neue Aufgabe hinzu',
+  'redownloadTaskContent':
+      'Dies entfernt die Aufgabe aus den abgeschlossenen Aufgaben und fügt sie als neue Aufgabe hinzu',
 
   'clearFinished': 'Abgeschlossene löschen',
   'deleteAllFinishedTask': 'Alle abgeschlossenen Aufgaben löschen',
-  'deleteAllFinishedTaskContent': 'Diese Aktion kann nicht rückgängig gemacht werden!',
+  'deleteAllFinishedTaskContent':
+      'Diese Aktion kann nicht rückgängig gemacht werden!',
   'invalidOperation': 'Ungültige Operation',
   'noTaskSelected': 'Keine Aufgabe ausgewählt',
   'deleteSelectedTask': 'Ausgewählte Aufgaben löschen',
-  'deleteSelectedTaskContent': 'Diese Aktion kann nicht rückgängig gemacht werden!',
+  'deleteSelectedTaskContent':
+      'Diese Aktion kann nicht rückgängig gemacht werden!',
   'pauseAll': 'Alle pausieren',
   'pauseAllContent': 'Möchten Sie wirklich alle aktiven Aufgaben pausieren?',
   'continue': 'Weiter',
   'resumeAll': 'Alle fortsetzen',
   'resumeAllContent': 'Möchten Sie wirklich alle aktiven Aufgaben fortsetzen?',
   'redownloadSelected': 'Ausgewählte Aufgaben erneut herunterladen',
-  'redownloadSelectedContent': 'Diese Aufgaben werden gelöscht und als neue Aufgaben hinzugefügt',
+  'redownloadSelectedContent':
+      'Diese Aufgaben werden gelöscht und als neue Aufgaben hinzugefügt',
   'deleteDownloader': 'Download-Server löschen',
   'addDownloader': 'Server hinzufügen',
   'addFailed': 'Hinzufügen des Download-Servers fehlgeschlagen',
   'duplicateName': 'Doppelter Downloader-Name',
   'connectFailed': 'Verbindung fehlgeschlagen',
-  'checkDownloader': 'Bitte überprüfen Sie Serveradresse und Anmeldeinformationen',
+  'checkDownloader':
+      'Bitte überprüfen Sie Serveradresse und Anmeldeinformationen',
 
   'requestErr': 'Anfragefehler',
   'request': 'Anfrage',
@@ -68,6 +74,32 @@ const Map<String, String> deDE = {
   'nameAsc': 'Name Z bis A',
 
   'downloadSerevr': 'Server',
+  'serverSettings': 'Servereinstellungen',
+  'editServer': 'Server bearbeiten',
+  'defaultServer': 'Standardserver',
+  'currentServer': 'Aktueller Server',
+  'invalidServerName': 'Servernamen eingeben',
+  'invalidServerUrl': 'Gültige HTTP- oder HTTPS-URL eingeben',
+  'noServers': 'Noch keine Downloadserver',
+  'noActiveTasks': 'Keine aktiven Downloads',
+  'noFinishedTasks': 'Keine abgeschlossenen Downloads',
+  'stopped': 'Gestoppt',
+  'taskCount': '@count Aufgaben',
+  'runningCount': '@count Downloads laufen',
+  'sortTasks': 'Sortieren',
+  'basicSettings': 'Allgemein',
+  'downloaderSettings': 'Downloader',
+  'taskPreferences': 'Aufgabeneinstellungen',
+  'appearance': 'Darstellung',
+  'themeColor': 'Akzentfarbe',
+  'retry': 'Erneut versuchen',
+  'invalidNumber': 'Gültige Zahl eingeben',
+  'accentOrange': 'Orange',
+  'accentBlue': 'Blau',
+  'accentGreen': 'Grün',
+  'accentViolet': 'Violett',
+  'accentRose': 'Rosa',
+  'accentTeal': 'Türkis',
   'add': 'Hinzufügen',
   'setDefault': 'Als Standard festlegen',
   'defaultActiveOrder': 'Standardreihenfolge aktive Aufgaben',
@@ -83,7 +115,8 @@ const Map<String, String> deDE = {
   'light': 'Hell',
   'language': 'Sprache',
   'clearConfig': 'Alle Konfigurationen löschen',
-  'clearConfigContent': 'Dadurch werden alle BitFlow-Daten gelöscht\nDiese Aktion kann nicht rückgängig gemacht werden',
+  'clearConfigContent':
+      'Dadurch werden alle BitFlow-Daten gelöscht\nDiese Aktion kann nicht rückgängig gemacht werden',
   'clear': 'Löschen',
   'type': 'Typ',
   'name': 'Name',
@@ -110,11 +143,13 @@ const Map<String, String> deDE = {
   'restartToApply': 'App neu starten, um Änderungen zu übernehmen',
   'ms': 'Millisekunden',
   's': 'Sekunden',
-  'recommendFreq': 'Hinweis: Das empfohlene minimale Aktualisierungsintervall beträgt 1,5s (1500 ms)\nZu häufiges Aktualisieren kann Cache-Mechanismen auf einigen Download-Servern auslösen',
+  'recommendFreq':
+      'Hinweis: Das empfohlene minimale Aktualisierungsintervall beträgt 1,5s (1500 ms)\nZu häufiges Aktualisieren kann Cache-Mechanismen auf einigen Download-Servern auslösen',
 
   'addTaskFail': 'Fehler beim Hinzufügen der Aufgabe',
   'invalidLink': 'Ungültiger Link',
-  'multiTaskTip': 'Um mehrere Aufgaben hinzuzufügen, trennen Sie diese durch Zeilenumbrüche',
+  'multiTaskTip':
+      'Um mehrere Aufgaben hinzuzufügen, trennen Sie diese durch Zeilenumbrüche',
   'fromTorrent': 'Aufgabe aus Torrent hinzufügen',
 
   'tasks': 'Aufgaben',
@@ -164,5 +199,6 @@ const Map<String, String> deDE = {
   'configuration': 'Konfiguration',
   'advancedSettings': 'Erweiterte Einstellungen',
   'path': 'Pfad',
-  'pathTip': 'Der Pfad muss nicht in der Adressleiste eingegeben werden. Wenn Sie einen Pfad angeben müssen, tun Sie dies in den erweiterte Einstellungen.',
+  'pathTip':
+      'Der Pfad muss nicht in der Adressleiste eingegeben werden. Wenn Sie einen Pfad angeben müssen, tun Sie dies in den erweiterte Einstellungen.',
 };

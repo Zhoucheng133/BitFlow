@@ -25,12 +25,14 @@ const Map<String, String> ptBR = {
   'close': 'Fechar',
 
   'deleteThisTask': 'Excluir Esta Tarefa',
-  'deleteThisTaskContent': 'Tem certeza de que deseja excluir esta tarefa? Esta ação não pode ser desfeita!',
+  'deleteThisTaskContent':
+      'Tem certeza de que deseja excluir esta tarefa? Esta ação não pode ser desfeita!',
   'deleteFile': 'Excluir Arquivo',
   'deleteFileContent': 'Excluir os arquivos junto com esta tarefa?',
 
   'redownloadTask': 'Baixar Tarefa Novamente',
-  'redownloadTaskContent': 'Isso removerá a tarefa das concluídas e a adicionará novamente como uma nova tarefa',
+  'redownloadTaskContent':
+      'Isso removerá a tarefa das concluídas e a adicionará novamente como uma nova tarefa',
 
   'clearFinished': 'Limpar Concluídas',
   'deleteAllFinishedTask': 'Excluir Todas as Tarefas Concluídas',
@@ -40,18 +42,22 @@ const Map<String, String> ptBR = {
   'deleteSelectedTask': 'Excluir Tarefas Selecionadas',
   'deleteSelectedTaskContent': 'Esta ação não pode ser desfeita!',
   'pauseAll': 'Pausar Todas',
-  'pauseAllContent': 'Tem certeza de que deseja pausar todas as tarefas ativas?',
+  'pauseAllContent':
+      'Tem certeza de que deseja pausar todas as tarefas ativas?',
   'continue': 'Continuar',
   'resumeAll': 'Retomar Todas',
-  'resumeAllContent': 'Tem certeza de que deseja retomar todas as tarefas ativas?',
+  'resumeAllContent':
+      'Tem certeza de que deseja retomar todas as tarefas ativas?',
   'redownloadSelected': 'Baixar Tarefas Selecionadas Novamente',
-  'redownloadSelectedContent': 'Estas tarefas serão excluídas e adicionadas novamente como novas tarefas',
+  'redownloadSelectedContent':
+      'Estas tarefas serão excluídas e adicionadas novamente como novas tarefas',
   'deleteDownloader': 'Excluir Servidor de Download',
   'addDownloader': 'Adicionar Servidor',
   'addFailed': 'Falha ao Adicionar Servidor de Download',
   'duplicateName': 'Nome de Downloader Duplicado',
   'connectFailed': 'Falha na Conexão',
-  'checkDownloader': 'Por favor, verifique o endereço do servidor e as informações de login',
+  'checkDownloader':
+      'Por favor, verifique o endereço do servidor e as informações de login',
 
   'requestErr': 'Erro de Requisição',
   'request': 'Requisição',
@@ -68,6 +74,32 @@ const Map<String, String> ptBR = {
   'nameAsc': 'Nome de Z a A',
 
   'downloadSerevr': 'Servidores',
+  'serverSettings': 'Configurações do servidor',
+  'editServer': 'Editar servidor',
+  'defaultServer': 'Servidor padrão',
+  'currentServer': 'Servidor atual',
+  'invalidServerName': 'Digite o nome do servidor',
+  'invalidServerUrl': 'Digite uma URL HTTP ou HTTPS válida',
+  'noServers': 'Nenhum servidor de download',
+  'noActiveTasks': 'Nenhum download ativo',
+  'noFinishedTasks': 'Nenhum download concluído',
+  'stopped': 'Parado',
+  'taskCount': '@count tarefas',
+  'runningCount': '@count baixando',
+  'sortTasks': 'Ordenar',
+  'basicSettings': 'Básico',
+  'downloaderSettings': 'Downloader',
+  'taskPreferences': 'Preferências de tarefas',
+  'appearance': 'Aparência',
+  'themeColor': 'Cor de destaque',
+  'retry': 'Tentar novamente',
+  'invalidNumber': 'Digite um número válido',
+  'accentOrange': 'Laranja',
+  'accentBlue': 'Azul',
+  'accentGreen': 'Verde',
+  'accentViolet': 'Violeta',
+  'accentRose': 'Rosa',
+  'accentTeal': 'Turquesa',
   'add': 'Adicionar',
   'setDefault': 'Definir como Padrão',
   'defaultActiveOrder': 'Ordem Padrão de Tarefas Ativas',
@@ -83,7 +115,8 @@ const Map<String, String> ptBR = {
   'light': 'Claro',
   'language': 'Idioma',
   'clearConfig': 'Limpar Todas as Configurações',
-  'clearConfigContent': 'Isso limpará todos os dados do BitFlow\nEsta ação não pode ser desfeita',
+  'clearConfigContent':
+      'Isso limpará todos os dados do BitFlow\nEsta ação não pode ser desfeita',
   'clear': 'Limpar',
   'type': 'Tipo',
   'name': 'Nome',
@@ -110,11 +143,13 @@ const Map<String, String> ptBR = {
   'restartToApply': 'Reinicie o aplicativo para aplicar as alterações',
   'ms': 'Milissegundos',
   's': 'Segundos',
-  'recommendFreq': 'Nota: o intervalo mínimo de atualização recomendado é de 1.5s (1500 ms)\nAtualizar com muita frequência pode acionar mecanismos de cache em alguns servidores de download',
+  'recommendFreq':
+      'Nota: o intervalo mínimo de atualização recomendado é de 1.5s (1500 ms)\nAtualizar com muita frequência pode acionar mecanismos de cache em alguns servidores de download',
 
   'addTaskFail': 'Falha ao Adicionar Tarefa',
   'invalidLink': 'Link Inválido',
-  'multiTaskTip': 'Para adicionar várias tarefas, separe-as com quebras de linha',
+  'multiTaskTip':
+      'Para adicionar várias tarefas, separe-as com quebras de linha',
   'fromTorrent': 'Adicionar Tarefa do Torrent',
 
   'tasks': 'Tarefas',
@@ -164,5 +199,6 @@ const Map<String, String> ptBR = {
   'configuration': 'Configuração',
   'advancedSettings': 'Configurações Avançadas',
   'path': 'Caminho',
-  'pathTip': 'O caminho não precisa ser preenchido na barra de endereços. Se precisar especificar um caminho, faça isso nas configurações avançadas.',
+  'pathTip':
+      'O caminho não precisa ser preenchido na barra de endereços. Se precisar especificar um caminho, faça isso nas configurações avançadas.',
 };

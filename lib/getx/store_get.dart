@@ -1,161 +1,136 @@
 import 'dart:convert';
 
-import 'package:bit_flow/components/add_store.dart';
 import 'package:bit_flow/components/dialogs.dart';
 import 'package:bit_flow/getx/status_get.dart';
-import 'package:bit_flow/service/aria.dart';
-import 'package:bit_flow/service/funcs.dart';
-import 'package:bit_flow/service/qbit.dart';
 import 'package:bit_flow/types/store_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> addStore(BuildContext context, {init=false}) async {
-
-  final StoreGet storeGet=Get.find();
-  final FuncsService funcsService=Get.find();
-  final StatusGet statusGet=Get.find();
-
-  StoreItem item=StoreItem("", StoreType.aria, "", null, "");
-  bool load=false;
-  void setVal(StoreItem val){
-    item = StoreItem(val.name, val.type, val.url, val.type==StoreType.aria ? null : val.username, val.password);
-  }
-
-  await showDialog(
-    context: context, 
-    barrierDismissible: false,
-    builder: (context)=>StatefulBuilder(
-      builder: (context, setState)  {
-        return AlertDialog(
-          title: Text(
-            'addDownloader'.tr,
-          ),
-          content: SizedBox(
-            width: 400,
-            child: AddStore(valCallback: setVal,)
-          ),
-          actions: [
-            TextButton(
-              onPressed: init ? null : () => Navigator.pop(context), 
-              child: Text("cancel".tr)
-            ),
-            ElevatedButton(
-              onPressed: load ? null : () async {
-                if(storeGet.servers.any((element) => element.name==item.name)){
-                  showErrWarnDialog(context, "addFailed".tr, "duplicateName".tr);
-                  return;
-                }
-                setState((){
-                  load=true;
-                });
-                bool checked=await item.checkItem();
-                if(checked){
-                  storeGet.servers.add(item);
-                  await storeGet.saveStore();
-                  // 连接校验通过后切换到新添加的 downloader
-                  statusGet.sevrerIndex.value=storeGet.servers.length-1;
-                  if(init){
-                    funcsService.init(Get.context!);
-                  }
-                  if(context.mounted) Navigator.pop(context);
-                }else{
-                  if(context.mounted) showErrWarnDialog(context, "connectFailed".tr, "checkDownloader".tr);
-                }
-                setState((){
-                  load=false;
-                });
-              }, 
-              child: Text("add".tr)
-            )
-          ],
-        );
-      }
-    )
-  );
-}
-
-class StoreGet extends GetxController{
-  final AriaService ariaService=Get.find();
-  final QbitService qbitService=Get.find();
-  final StatusGet statusGet=Get.find();
-  RxList<StoreItem> servers = <StoreItem>[].obs;
-  RxInt starIndex=0.obs;
-
-  // 默认在活跃页面，新的在后，旧的在前
-  Rx<OrderTypes> defaultActiveOrder=OrderTypes.addOld.obs;
-  // 默认在已完成页面，新的在前，旧的在后
-  Rx<OrderTypes> defaultFinishOrder=OrderTypes.addNew.obs;
-
-  // 菜单栏宽度
-  RxDouble sidebarWidth=150.0.obs;
-
-  // 更新频率 (单位: 毫秒)
-  RxInt freq=1500.obs;
-
+class StoreGet extends GetxController {
+  final StatusGet statusGet = Get.find();
+  final servers = <StoreItem>[].obs;
+  final starIndex = 0.obs;
+  final defaultActiveOrder = OrderTypes.addOld.obs;
+  final defaultFinishOrder = OrderTypes.addNew.obs;
+  final sidebarWidth = 218.0.obs;
+  final freq = 1500.obs;
   late SharedPreferences prefs;
 
+  StoreItem? get currentServer {
+    final index = statusGet.sevrerIndex.value;
+    return index >= 0 && index < servers.length ? servers[index] : null;
+  }
+
   Future<void> init() async {
-    prefs=await SharedPreferences.getInstance();
-    final storePrefs=prefs.getString('store');
-    if(storePrefs!=null){
+    prefs = await SharedPreferences.getInstance();
+    final stored = prefs.getString('store');
+    if (stored != null) {
       try {
-        List<StoreItem> store=(jsonDecode(storePrefs) as List).map((item)=>StoreItem(item['name'], StoreType.values[item['type']], item['url'], item['username'], item['password'])).toList();
-        servers.value=store;
-        statusGet.initOk.value=true;
-      } catch (_) {}
-    }
-    final starPrefs=prefs.getInt("star");
-    if(starPrefs!=null && starPrefs<servers.length){
-      starIndex.value=starPrefs;
-      statusGet.sevrerIndex.value=starPrefs;
-    }
-    int? activeOrder=prefs.getInt("defaultActiveOrder");
-    int? finishedOrder=prefs.getInt("defaultFinishOrder");
-     if(activeOrder!=null){
-      statusGet.activeOrder.value=OrderTypes.values[activeOrder];
-      defaultActiveOrder.value=OrderTypes.values[activeOrder];
-    }
-    if(finishedOrder!=null){
-      statusGet.finishOrder.value=OrderTypes.values[finishedOrder];
-      defaultFinishOrder.value=OrderTypes.values[finishedOrder];
-    }
-    final int? freq=prefs.getInt("freq");
-    if(freq!=null){
-      this.freq.value=freq;
-    }
-    sidebarWidth.value=prefs.getDouble("sidebarWidth")??150.0;
-  }
-
-  void saveSideBarWidth(double width) async {
-    prefs.setDouble("sidebarWidth", width);
-    sidebarWidth.value=width;
-  }
-
-  Future<void> saveStore() async {
-    prefs.setString("store", jsonEncode(servers.map((item)=>item.toMap()).toList()));
-  }
-
-  Future<void> delStore(BuildContext context, int delIndex) async {
-    final ok=await showConfirmDialog(context, "deleteDownloader".tr, "${'deleteDownloader'.tr}: ${servers[delIndex].name}?", okText: 'delete'.tr);
-    if(ok){
-      statusGet.sevrerIndex.value=0;
-      servers.removeAt(delIndex);
-      if(starIndex>=servers.length){
-        setStar(0);
+        servers.assignAll(
+          (jsonDecode(stored) as List)
+              .map(
+                (item) => StoreItem(
+                  item['name'],
+                  StoreType.values[item['type']],
+                  item['url'],
+                  item['username'],
+                  item['password'],
+                ),
+              )
+              .toList(),
+        );
+      } on Object {
+        // A missing or unreadable configuration opens the empty server list.
       }
-      saveStore();
     }
+    final defaultIndex = prefs.getInt('star') ?? 0;
+    if (defaultIndex >= 0 && defaultIndex < servers.length) {
+      starIndex.value = defaultIndex;
+      statusGet.sevrerIndex.value = defaultIndex;
+    }
+    statusGet.initOk.value = servers.isNotEmpty;
+    final activeOrder = prefs.getInt('defaultActiveOrder');
+    final finishOrder = prefs.getInt('defaultFinishOrder');
+    if (activeOrder != null &&
+        activeOrder >= 0 &&
+        activeOrder < OrderTypes.values.length) {
+      statusGet.activeOrder.value = defaultActiveOrder.value =
+          OrderTypes.values[activeOrder];
+    }
+    if (finishOrder != null &&
+        finishOrder >= 0 &&
+        finishOrder < OrderTypes.values.length) {
+      statusGet.finishOrder.value = defaultFinishOrder.value =
+          OrderTypes.values[finishOrder];
+    }
+    freq.value = prefs.getInt('freq') ?? 1500;
+    sidebarWidth.value = prefs.getDouble('sidebarWidth') ?? 218.0;
+  }
+
+  void saveSideBarWidth(double width) {
+    sidebarWidth.value = width;
+    prefs.setDouble('sidebarWidth', width);
+  }
+
+  Future<void> saveServer(StoreItem item, {StoreItem? original}) async {
+    final previous = currentServer;
+    if (original == null) {
+      servers.add(item);
+      _select(servers.length - 1, previous);
+    } else {
+      final index = servers.indexOf(original);
+      if (index < 0) return;
+      servers[index] = item;
+      _select(statusGet.sevrerIndex.value, previous);
+    }
+    statusGet.initOk.value = true;
+    await _persistServers();
+  }
+
+  void _select(int index, StoreItem? previous) {
+    if (index != statusGet.sevrerIndex.value) {
+      statusGet.sevrerIndex.value = index;
+    } else if (currentServer != previous) {
+      // The same slot can now represent an edited, replaced, or removed server.
+      statusGet.sevrerIndex.refresh();
+    }
+  }
+
+  Future<void> _persistServers() async {
+    await prefs.setString(
+      'store',
+      jsonEncode(servers.map((item) => item.toMap()).toList()),
+    );
+  }
+
+  Future<void> delStore(BuildContext context, int index) async {
+    final item = servers[index];
+    final ok = await showConfirmDialog(
+      context,
+      'deleteDownloader'.tr,
+      item.name,
+      okText: 'delete'.tr,
+    );
+    if (!ok || !servers.contains(item)) return;
+    final previous = currentServer;
+    final defaultServer = servers[starIndex.value];
+    servers.remove(item);
+    final newDefault = servers.indexOf(defaultServer);
+    final defaultIndex = newDefault < 0 ? 0 : newDefault;
+    final nextIndex = previous == null ? -1 : servers.indexOf(previous);
+    _select(nextIndex < 0 ? defaultIndex : nextIndex, previous);
+    statusGet.initOk.value = servers.isNotEmpty;
+    await Future.wait([setStar(defaultIndex), _persistServers()]);
   }
 
   Future<void> showFreqDialog(BuildContext context) async {
-    freq.value=await freqDialogContent(context, freq.value);
-    prefs.setInt("freq", freq.value);
+    freq.value = await freqDialogContent(context, freq.value);
+    await prefs.setInt('freq', freq.value);
   }
 
-  void setStar(int index){
-    starIndex.value=index;
-    prefs.setInt("star", index);
+  Future<void> setStar(int index) async {
+    starIndex.value = index;
+    await prefs.setInt('star', index);
   }
 }
