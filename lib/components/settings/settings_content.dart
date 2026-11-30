@@ -207,6 +207,7 @@ class _BasicSettings extends StatelessWidget {
               SettingRow(
                 label: 'downloadSerevr'.tr,
                 child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(side: BorderSide.none),
                   onPressed: () => showServerManager(context),
                   icon: const Icon(Icons.settings_outlined, size: 17),
                   label: Text('edit'.tr),

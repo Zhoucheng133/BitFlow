@@ -74,14 +74,15 @@ class TaskRow extends StatelessWidget {
       ),
   ];
 
-  Future<void> _showMenu(BuildContext context, Offset point) async {
-    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
-    final local = overlay.globalToLocal(point);
+  Future<void> _showMenu(BuildContext context, TapDownDetails details) async {
+    final tapPosition = details.globalPosition;
     final action = await showMenu<_TaskAction>(
       context: context,
-      position: RelativeRect.fromRect(
-        local & Size.zero,
-        Offset.zero & overlay.size,
+        position: RelativeRect.fromLTRB(
+        tapPosition.dx,
+        tapPosition.dy,
+        tapPosition.dx,
+        tapPosition.dy,
       ),
       items: _menuItems(context),
     );
@@ -148,7 +149,7 @@ class TaskRow extends StatelessWidget {
               : () => mobile ? _showSheet(context) : item.showTaskInfo(context),
           onSecondaryTapDown: mobile
               ? null
-              : (details) => _showMenu(context, details.globalPosition),
+              : (details) => _showMenu(context, details),
           onLongPress: mobile
               ? () {
                   status.selectMode.value = true;
