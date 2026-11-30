@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 Future<void> showServerManager(BuildContext context) async {
-  if (MediaQuery.sizeOf(context).width < 600) {
+  if (!isDesktop()) {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -34,10 +34,11 @@ class ServerManager extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = Get.find<StoreGet>();
     final colors = Theme.of(context).colorScheme;
+    final mobile = !isDesktop();
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+          padding: EdgeInsets.fromLTRB(mobile ? 16 : 4, 0, mobile ? 16 : 4, 8),
           child: Row(
             children: [
               Expanded(
@@ -77,6 +78,7 @@ class ServerManager extends StatelessWidget {
                 key: ValueKey(store.servers[index]),
                 item: store.servers[index],
                 index: index,
+                horizontalPadding: mobile ? 16 : 4,
               ),
             );
           }),
@@ -87,10 +89,16 @@ class ServerManager extends StatelessWidget {
 }
 
 class _ServerTile extends StatelessWidget {
-  const _ServerTile({super.key, required this.item, required this.index});
+  const _ServerTile({
+    super.key,
+    required this.item,
+    required this.index,
+    required this.horizontalPadding,
+  });
 
   final StoreItem item;
   final int index;
+  final double horizontalPadding;
 
   List<PopupMenuEntry<_ServerAction>> _menuItems(bool isDefault) => [
     if (!isDefault)
@@ -155,8 +163,8 @@ class _ServerTile extends StatelessWidget {
               _showContextMenu(context, details.globalPosition, isDefault),
           child: ListTile(
             mouseCursor: SystemMouseCursors.basic,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 4,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: horizontalPadding,
               vertical: 2,
             ),
             leading: Container(

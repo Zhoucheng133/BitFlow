@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:bit_flow/components/header/header_funcs.dart';
 import 'package:bit_flow/getx/store_get.dart';
 import 'package:bit_flow/components/header/active_buttons.dart';
@@ -35,7 +33,6 @@ class _MainViewState extends State<MainView> {
     final colors = Theme.of(context).colorScheme;
     return Obx(
       () => Scaffold(
-        extendBody: true,
         appBar: AppBar(
           centerTitle: true,
           title: Text(
@@ -61,120 +58,109 @@ class _MainViewState extends State<MainView> {
               ),
           ],
         ),
-        bottomNavigationBar: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surface.withAlpha(232),
-                border: Border(top: BorderSide(color: colors.outlineVariant)),
-              ),
-              child: AnimatedSwitcher(
-                duration: Duration(milliseconds: 200),
-                child: statusGet.selectMode.value
-                    ? BottomAppBar(
-                        key: Key('selectMode'),
-                        color: Colors.transparent,
-                        elevation: 0,
-                        child: Row(
-                          children: [
-                            IconButton(
-                              onPressed: () {
-                                if (statusGet.page.value == Pages.active) {
-                                  if (statusGet.selectList.length ==
-                                      statusGet.activeTasks.length) {
-                                    statusGet.selectList.value = [];
-                                    return;
-                                  }
-                                  statusGet.selectList.assignAll(
-                                    statusGet.activeTasks,
-                                  );
-                                } else {
-                                  if (statusGet.selectList.length ==
-                                      statusGet.finishedTask.length) {
-                                    statusGet.selectList.value = [];
-                                    return;
-                                  }
-                                  statusGet.selectList.assignAll(
-                                    statusGet.finishedTask,
-                                  );
-                                }
-                              },
-                              icon: Icon(Icons.checklist_rounded, size: 25),
-                            ),
-                            Expanded(child: Container()),
-                            if (statusGet.page.value == Pages.active)
-                              IconButton(
-                                onPressed: statusGet.selectList.isEmpty
-                                    ? null
-                                    : () {
-                                        funcsService.multiPause(context);
-                                      },
-                                icon: Icon(Icons.pause_rounded, size: 25),
-                              ),
-                            if (statusGet.page.value == Pages.active)
-                              const SizedBox(width: 10),
-                            if (statusGet.page.value == Pages.active)
-                              IconButton(
-                                onPressed: statusGet.selectList.isEmpty
-                                    ? null
-                                    : () {
-                                        funcsService.multiContinue(context);
-                                      },
-                                icon: Icon(Icons.play_arrow_rounded, size: 25),
-                              ),
-                            const SizedBox(width: 10),
-                            IconButton(
-                              onPressed: statusGet.selectList.isEmpty
-                                  ? null
-                                  : () {
-                                      funcsService.delSelected(
-                                        context,
-                                        statusGet.page.value,
-                                      );
-                                    },
-                              icon: Icon(Icons.delete_rounded, size: 25),
-                            ),
-                            if (statusGet.page.value == Pages.finish)
-                              const SizedBox(width: 10),
-                            if (statusGet.page.value == Pages.finish)
-                              IconButton(
-                                onPressed: statusGet.selectList.isEmpty
-                                    ? null
-                                    : () {
-                                        funcsService.reDownloadSelected(
-                                          context,
-                                        );
-                                      },
-                                icon: Icon(Icons.refresh_rounded, size: 25),
-                              ),
-                          ],
-                        ),
-                      )
-                    : NavigationBar(
-                        key: Key("default"),
-                        destinations: [
-                          NavigationDestination(
-                            icon: Icon(Icons.downloading_rounded),
-                            label: "active".tr,
-                          ),
-                          NavigationDestination(
-                            icon: Icon(Icons.download_done_rounded),
-                            label: "finished".tr,
-                          ),
-                          NavigationDestination(
-                            icon: Icon(Icons.tune_rounded),
-                            label: "settings".tr,
-                          ),
-                        ],
-                        selectedIndex: statusGet.page.value.index,
-                        onDestinationSelected: (int index) {
-                          statusGet.page.value = Pages.values[index];
+        bottomNavigationBar: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          child: statusGet.selectMode.value
+              ? BottomAppBar(
+                  key: Key('selectMode'),
+                  color: colors.surface,
+                  elevation: 0,
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          if (statusGet.page.value == Pages.active) {
+                            if (statusGet.selectList.length ==
+                                statusGet.activeTasks.length) {
+                              statusGet.selectList.value = [];
+                              return;
+                            }
+                            statusGet.selectList.assignAll(
+                              statusGet.activeTasks,
+                            );
+                          } else {
+                            if (statusGet.selectList.length ==
+                                statusGet.finishedTask.length) {
+                              statusGet.selectList.value = [];
+                              return;
+                            }
+                            statusGet.selectList.assignAll(
+                              statusGet.finishedTask,
+                            );
+                          }
                         },
+                        icon: Icon(Icons.checklist_rounded, size: 25),
                       ),
-              ),
-            ),
-          ),
+                      Expanded(child: Container()),
+                      if (statusGet.page.value == Pages.active)
+                        IconButton(
+                          onPressed: statusGet.selectList.isEmpty
+                              ? null
+                              : () {
+                                  funcsService.multiPause(context);
+                                },
+                          icon: Icon(Icons.pause_rounded, size: 25),
+                        ),
+                      if (statusGet.page.value == Pages.active)
+                        const SizedBox(width: 10),
+                      if (statusGet.page.value == Pages.active)
+                        IconButton(
+                          onPressed: statusGet.selectList.isEmpty
+                              ? null
+                              : () {
+                                  funcsService.multiContinue(context);
+                                },
+                          icon: Icon(Icons.play_arrow_rounded, size: 25),
+                        ),
+                      const SizedBox(width: 10),
+                      IconButton(
+                        onPressed: statusGet.selectList.isEmpty
+                            ? null
+                            : () {
+                                funcsService.delSelected(
+                                  context,
+                                  statusGet.page.value,
+                                );
+                              },
+                        icon: Icon(Icons.delete_rounded, size: 25),
+                      ),
+                      if (statusGet.page.value == Pages.finish)
+                        const SizedBox(width: 10),
+                      if (statusGet.page.value == Pages.finish)
+                        IconButton(
+                          onPressed: statusGet.selectList.isEmpty
+                              ? null
+                              : () {
+                                  funcsService.reDownloadSelected(context);
+                                },
+                          icon: Icon(Icons.refresh_rounded, size: 25),
+                        ),
+                    ],
+                  ),
+                )
+              : NavigationBar(
+                  key: Key("default"),
+                  backgroundColor: colors.surface,
+                  elevation: 0,
+                  destinations: [
+                    NavigationDestination(
+                      icon: Icon(Icons.downloading_rounded),
+                      label: "active".tr,
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.download_done_rounded),
+                      label: "finished".tr,
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.tune_rounded),
+                      label: "settings".tr,
+                    ),
+                  ],
+                  selectedIndex: statusGet.page.value.index,
+                  onDestinationSelected: (int index) {
+                    statusGet.page.value = Pages.values[index];
+                  },
+                ),
         ),
         body: IndexedStack(
           index: statusGet.page.value.index,

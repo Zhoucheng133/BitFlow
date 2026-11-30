@@ -18,7 +18,7 @@ class TaskList extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: mobile
-          ? const EdgeInsets.fromLTRB(10, 4, 10, 0)
+          ? const EdgeInsets.fromLTRB(10, 4, 10, 8)
           : EdgeInsets.zero,
       child: Material(
         color: scheme.surface,
@@ -46,7 +46,7 @@ class TaskList extends StatelessWidget {
           }
           return ListView.separated(
             key: PageStorageKey((status.sevrerIndex.value, finished)),
-            padding: EdgeInsets.only(bottom: mobile ? 112 : 0),
+            padding: EdgeInsets.only(bottom: mobile ? 80 : 0),
             itemCount: tasks.length,
             itemBuilder: (context, index) => TaskRow(
               key: ValueKey(tasks[index].id),

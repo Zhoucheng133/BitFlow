@@ -231,34 +231,69 @@ class _ConfigEditorState extends State<_ConfigEditor> {
   Widget build(BuildContext context) {
     final type = Get.find<FuncsService>().convertType(widget.server.type);
     final compact = Theme.of(context).visualDensity == VisualDensity.compact;
+    final mobile = !isDesktop();
+    final settings = SettingsSection(
+      title: widget.server.name,
+      subtitle: type,
+      icon: Icons.downloading_rounded,
+      children: [
+        if (widget.server.type != StoreType.transmission)
+          Padding(
+            padding: EdgeInsets.symmetric(vertical: compact ? 7 : 9),
+            child: Text(
+              'sizeTip'.tr,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ),
+        for (final option in widget.draft.initial.entries)
+          field(option.key, option.value),
+      ],
+    );
+
+    if (mobile) {
+      return Form(
+        key: form,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            SettingsScroll(children: [settings, const SizedBox(height: 72)]),
+            Positioned(
+              right: 12,
+              bottom: 12,
+              child: FloatingActionButton.extended(
+                tooltip: 'save'.tr,
+                onPressed: dirty && !saving ? save : null,
+                icon: saving
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.check_rounded),
+                label: Text('save'.tr),
+              ),
+            ),
+            if (saveFailed)
+              Positioned(
+                left: 12,
+                right: 12,
+                bottom: 76,
+                child: Text(
+                  'requestErr'.tr,
+                  textAlign: TextAlign.end,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+
     return Column(
       children: [
         Expanded(
           child: Form(
             key: form,
-            child: SettingsScroll(
-              children: [
-                SettingsSection(
-                  title: widget.server.name,
-                  subtitle: type,
-                  icon: Icons.downloading_rounded,
-                  children: [
-                    if (widget.server.type != StoreType.transmission)
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          vertical: compact ? 7 : 9,
-                        ),
-                        child: Text(
-                          'sizeTip'.tr,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ),
-                    for (final option in widget.draft.initial.entries)
-                      field(option.key, option.value),
-                  ],
-                ),
-              ],
-            ),
+            child: SettingsScroll(children: [settings]),
           ),
         ),
         Padding(
