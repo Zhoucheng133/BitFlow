@@ -127,13 +127,13 @@ class _ServerTile extends StatelessWidget {
     Offset globalPosition,
     bool isDefault,
   ) async {
-    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
-    final localPosition = overlay.globalToLocal(globalPosition);
     final action = await showMenu<_ServerAction>(
       context: context,
-      position: RelativeRect.fromRect(
-        localPosition & Size.zero,
-        Offset.zero & overlay.size,
+      position: RelativeRect.fromLTRB(
+        globalPosition.dx,
+        globalPosition.dy,
+        globalPosition.dx,
+        globalPosition.dy,
       ),
       items: _menuItems(isDefault),
     );

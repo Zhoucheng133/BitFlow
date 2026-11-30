@@ -30,16 +30,16 @@ class SidebarButton extends StatelessWidget {
         child: InkWell(
           onTap: onPressed,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
             child: Row(
               children: [
-                Icon(icon, size: 21, color: foreground),
-                const SizedBox(width: 10),
+                Icon(icon, size: 19, color: foreground),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 13,
                       fontWeight: selected
                           ? FontWeight.bold
                           : FontWeight.normal,

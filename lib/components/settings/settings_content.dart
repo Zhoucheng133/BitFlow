@@ -17,6 +17,7 @@ class SettingsContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final status = Get.find<StatusGet>();
     final colors = Theme.of(context).colorScheme;
+    final compact = Theme.of(context).visualDensity == VisualDensity.compact;
     final labels = ['basicSettings'.tr, 'downloaderSettings'.tr, 'about'.tr];
     const icons = [
       Icons.tune_rounded,
@@ -33,11 +34,11 @@ class SettingsContent extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 8),
+              SizedBox(height: compact ? 4 : 8),
               DecoratedBox(
                 decoration: BoxDecoration(
                   color: colors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(compact ? 12 : 16),
                 ),
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -46,7 +47,7 @@ class SettingsContent extends StatelessWidget {
                     child: Row(
                       children: [
                         for (int i = 0; i < labels.length; i++) ...[
-                          if (i > 0) const SizedBox(width: 6),
+                          if (i > 0) SizedBox(width: compact ? 4 : 6),
                           Semantics(
                             selected: i == selected,
                             child: TextButton.icon(
@@ -60,8 +61,8 @@ class SettingsContent extends StatelessWidget {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: compact ? 10 : 12,
                                 ),
                               ),
                               icon: Icon(icons[i], size: 16),
@@ -75,7 +76,7 @@ class SettingsContent extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: compact ? 10 : 14),
               Expanded(
                 child: switch (selected) {
                   1 => const DownloaderSettings(),
@@ -99,6 +100,7 @@ class _BasicSettings extends StatelessWidget {
     final store = Get.find<StoreGet>();
     final status = Get.find<StatusGet>();
     final theme = Get.find<ThemeGet>();
+    final compact = Theme.of(context).visualDensity == VisualDensity.compact;
     return Obx(
       () => SettingsScroll(
         children: [
@@ -145,7 +147,7 @@ class _BasicSettings extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: compact ? 10 : 14),
           SettingsSection(
             title: 'appearance'.tr,
             icon: Icons.palette_outlined,
@@ -199,7 +201,7 @@ class _BasicSettings extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: compact ? 10 : 14),
           SettingsSection(
             title: 'downloadSerevr'.tr,
             icon: Icons.dns_outlined,

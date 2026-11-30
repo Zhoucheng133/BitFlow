@@ -18,29 +18,39 @@ class SettingsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final compact = theme.visualDensity == VisualDensity.compact;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(compact ? 14 : 18),
         border: Border.all(color: colors.outlineVariant.withValues(alpha: .55)),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+        padding: EdgeInsets.fromLTRB(
+          compact ? 14 : 18,
+          compact ? 14 : 18,
+          compact ? 14 : 18,
+          compact ? 6 : 8,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
                 Container(
-                  width: 38,
-                  height: 38,
+                  width: compact ? 34 : 38,
+                  height: compact ? 34 : 38,
                   decoration: BoxDecoration(
                     color: colors.primary.withValues(alpha: .10),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(icon, size: 20, color: colors.primary),
+                  child: Icon(
+                    icon,
+                    size: compact ? 18 : 20,
+                    color: colors.primary,
+                  ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: compact ? 10 : 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,6 +59,7 @@ class SettingsSection extends StatelessWidget {
                         title,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
+                          fontSize: compact ? 15 : null,
                         ),
                       ),
                       if (subtitle != null)
@@ -63,7 +74,7 @@ class SettingsSection extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: compact ? 8 : 10),
             for (int i = 0; i < children.length; i++) ...[
               if (i != 0)
                 Divider(
@@ -87,13 +98,14 @@ class SettingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = Theme.of(context).visualDensity == VisualDensity.compact;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: compact ? 6 : 8),
       child: OverflowBar(
         alignment: MainAxisAlignment.spaceBetween,
         overflowAlignment: OverflowBarAlignment.start,
-        spacing: 16,
-        overflowSpacing: 4,
+        spacing: compact ? 12 : 16,
+        overflowSpacing: compact ? 3 : 4,
         children: [Text(label), child],
       ),
     );
@@ -106,8 +118,9 @@ class SettingsScroll extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = Theme.of(context).visualDensity == VisualDensity.compact;
     return ListView(
-      padding: const EdgeInsets.only(bottom: 24),
+      padding: EdgeInsets.only(bottom: compact ? 16 : 24),
       children: children,
     );
   }

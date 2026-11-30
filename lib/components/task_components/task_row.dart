@@ -185,7 +185,7 @@ class TaskRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final status = Get.find<StatusGet>();
     final colors = Theme.of(context).colorScheme;
-    final iconSize = mobile ? 34.0 : 44.0;
+    final iconSize = mobile ? 34.0 : 40.0;
     void toggle() {
       if (!status.selectList.remove(item)) status.selectList.add(item);
     }
@@ -214,8 +214,8 @@ class TaskRow extends StatelessWidget {
               : null,
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: mobile ? 14 : 18,
-              vertical: mobile ? 13 : 14,
+              horizontal: 14,
+              vertical: mobile ? 13 : 10,
             ),
             child: Row(
               children: [
@@ -233,7 +233,7 @@ class TaskRow extends StatelessWidget {
                     size: iconSize,
                     folder: item.files.length > 1,
                   ),
-                SizedBox(width: mobile ? 11 : 16),
+                SizedBox(width: mobile ? 11 : 12),
                 Expanded(
                   child: _TaskDetails(
                     item: item,
@@ -248,9 +248,9 @@ class TaskRow extends StatelessWidget {
                   const SizedBox(width: 12),
                   _TaskStatusLabel(item: item, finished: finished),
                 ] else if (!mobile && !finished && !selecting) ...[
-                  const SizedBox(width: 15),
+                  const SizedBox(width: 12),
                   IconButton(
-                    iconSize: 18,
+                    iconSize: 16,
                     style: IconButton.styleFrom(
                       backgroundColor: colors.surfaceContainerLow,
                     ),
@@ -372,7 +372,7 @@ class _TaskDetails extends StatelessWidget {
         ? item.sizeString(item.size)
         : '${item.sizeString(item.completeBytes)} / ${item.sizeString(item.size)}';
     final meta = TextStyle(
-      fontSize: mobile ? 11.5 : 12,
+      fontSize: 11.5,
       color: colors.onSurfaceVariant,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
@@ -443,7 +443,7 @@ class _TaskDetails extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           color: colors.onSurface,
-          fontSize: mobile ? 14 : 15,
+          fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -510,7 +510,7 @@ class _TaskDetails extends StatelessWidget {
                 ),
               ),
             if (showProgress) ...[
-              const SizedBox(height: 7),
+              SizedBox(height: mobile ? 7 : 5),
               LinearProgressIndicator(
                 value: percent,
                 minHeight: 3,

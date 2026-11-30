@@ -148,6 +148,7 @@ class _ConfigEditorState extends State<_ConfigEditor> {
   }
 
   Widget field(String key, Object initial) {
+    final compact = Theme.of(context).visualDensity == VisualDensity.compact;
     if (initial is bool) {
       return SettingRow(
         label: key.tr,
@@ -182,7 +183,7 @@ class _ConfigEditorState extends State<_ConfigEditor> {
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: compact ? 5 : 8),
       child: LayoutBuilder(
         builder: (context, size) {
           final wide = size.maxWidth >= 470;
@@ -195,7 +196,7 @@ class _ConfigEditorState extends State<_ConfigEditor> {
               labelText: wide ? null : key.tr,
               isDense: true,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(compact ? 8 : 10),
               ),
             ),
             keyboardType: initial is num
@@ -215,7 +216,7 @@ class _ConfigEditorState extends State<_ConfigEditor> {
           return Row(
             children: [
               Expanded(child: Text(key.tr)),
-              const SizedBox(width: 16),
+              SizedBox(width: compact ? 12 : 16),
               Flexible(
                 child: Semantics(label: key.tr, child: input),
               ),
@@ -229,6 +230,7 @@ class _ConfigEditorState extends State<_ConfigEditor> {
   @override
   Widget build(BuildContext context) {
     final type = Get.find<FuncsService>().convertType(widget.server.type);
+    final compact = Theme.of(context).visualDensity == VisualDensity.compact;
     return Column(
       children: [
         Expanded(
@@ -243,7 +245,9 @@ class _ConfigEditorState extends State<_ConfigEditor> {
                   children: [
                     if (widget.server.type != StoreType.transmission)
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 9),
+                        padding: EdgeInsets.symmetric(
+                          vertical: compact ? 7 : 9,
+                        ),
                         child: Text(
                           'sizeTip'.tr,
                           style: Theme.of(context).textTheme.bodySmall,
@@ -258,7 +262,7 @@ class _ConfigEditorState extends State<_ConfigEditor> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: EdgeInsets.symmetric(vertical: compact ? 6 : 8),
           child: Row(
             children: [
               Expanded(

@@ -4,6 +4,7 @@ import 'package:bit_flow/components/sidebar/sidebar_components.dart';
 import 'package:bit_flow/getx/status_get.dart';
 import 'package:bit_flow/getx/store_get.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 
 class Sidebar extends StatelessWidget {
@@ -24,13 +25,14 @@ class Sidebar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
+            crossAxisAlignment: .center,
             children: [
               Padding(
                 padding: .only(left: 5),
-                child: Icon(
-                  Icons.move_to_inbox_rounded,
+                child: FaIcon(
+                  FontAwesomeIcons.server,
                   color: colors.primary,
-                  size: 22,
+                  size: 15,
                 ),
               ),
               const SizedBox(width: 8),
@@ -60,10 +62,18 @@ class Sidebar extends StatelessWidget {
           const SizedBox(height: 5),
           Obx(() {
             if (store.servers.isEmpty) {
-              return OutlinedButton.icon(
-                onPressed: () => addStore(context),
-                icon: const Icon(Icons.add, size: 17),
-                label: Text('addDownloader'.tr),
+              return TextButton(
+                onPressed: () => addStore(context), 
+                child: Row(
+                  mainAxisSize: .min,
+                  spacing: 5,
+                  crossAxisAlignment: .center,
+                  mainAxisAlignment: .center,
+                  children: [
+                    const Icon(Icons.add, size: 17),
+                    Text('addDownloader'.tr)
+                  ],
+                )
               );
             }
             return Material(

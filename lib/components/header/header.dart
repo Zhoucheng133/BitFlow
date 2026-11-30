@@ -22,19 +22,19 @@ class Header extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          height: 21,
-          width: 4,
+          height: 18,
+          width: 3,
           decoration: BoxDecoration(
             color: colors.primary,
             borderRadius: BorderRadius.circular(4),
           ),
         ),
-        const SizedBox(width: 9),
+        const SizedBox(width: 7),
         Flexible(
           child: Text(
             name,
             style: const TextStyle(
-              fontSize: 24,
+              fontSize: 21,
               height: 1.2,
               fontWeight: FontWeight.bold,
               letterSpacing: -.6,
@@ -44,7 +44,7 @@ class Header extends StatelessWidget {
       ],
     );
     return Padding(
-      padding: const EdgeInsets.only(bottom: 18),
+      padding: const EdgeInsets.only(bottom: 12),
       child: page == Pages.settings
           ? Align(alignment: Alignment.centerLeft, child: title)
           : LayoutBuilder(
@@ -69,7 +69,7 @@ class Header extends StatelessWidget {
                             ? "$count  ·  ${'runningCount'.trParams({'count': '$running'})}"
                             : count,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 11.5,
                           color: colors.onSurfaceVariant,
                         ),
                       );
@@ -131,8 +131,8 @@ class _TaskControls extends StatelessWidget {
         compact: compact || selecting,
       );
       return Wrap(
-        spacing: 8,
-        runSpacing: 8,
+        spacing: 6,
+        runSpacing: 6,
         alignment: WrapAlignment.end,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [

@@ -13,7 +13,7 @@ class StoreGet extends GetxController {
   final starIndex = 0.obs;
   final defaultActiveOrder = OrderTypes.addOld.obs;
   final defaultFinishOrder = OrderTypes.addNew.obs;
-  final sidebarWidth = 218.0.obs;
+  final sidebarWidth = 184.0.obs;
   final freq = 1500.obs;
   late SharedPreferences prefs;
 
@@ -65,7 +65,7 @@ class StoreGet extends GetxController {
           OrderTypes.values[finishOrder];
     }
     freq.value = prefs.getInt('freq') ?? 1500;
-    sidebarWidth.value = prefs.getDouble('sidebarWidth') ?? 218.0;
+    sidebarWidth.value = prefs.getDouble('sidebarWidth') ?? 184.0;
   }
 
   void saveSideBarWidth(double width) {

@@ -23,7 +23,7 @@ class HeaderButtonItem extends StatelessWidget {
       return IconButton(
         tooltip: label,
         onPressed: onPressed,
-        icon: Icon(icon, size: 19),
+        icon: Icon(icon, size: 17),
         style: IconButton.styleFrom(backgroundColor: colors.surface),
       );
     }
@@ -31,11 +31,11 @@ class HeaderButtonItem extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: primary ? colors.primary : colors.surface,
         foregroundColor: primary ? colors.onPrimary : colors.onSurface,
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       ),
       onPressed: onPressed,
-      icon: Icon(icon, size: 17),
+      icon: Icon(icon, size: 16),
       label: Text(label),
     );
   }

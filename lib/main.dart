@@ -42,7 +42,7 @@ Future<void> main() async {
     await windowManager.ensureInitialized();
     await hotKeyManager.unregisterAll();
     WindowOptions windowOptions = WindowOptions(
-      size: Size(1080, 740),
+      size: Size(900, 650),
       minimumSize: Size(850, 650),
       center: true,
       backgroundColor: Colors.transparent,

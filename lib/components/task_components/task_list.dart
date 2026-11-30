@@ -24,7 +24,7 @@ class TaskList extends StatelessWidget {
         color: scheme.surface,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(mobile ? 16 : 20),
+          borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: scheme.outlineVariant.withValues(alpha: .55)),
         ),
         child: Obx(() {
@@ -57,8 +57,8 @@ class TaskList extends StatelessWidget {
             separatorBuilder: (context, index) => Divider(
               height: 1,
               thickness: 1,
-              indent: mobile ? 59 : 78,
-              endIndent: mobile ? 14 : 18,
+              indent: mobile ? 59 : 66,
+              endIndent: 14,
               color: scheme.outlineVariant.withValues(alpha: .44),
             ),
           );

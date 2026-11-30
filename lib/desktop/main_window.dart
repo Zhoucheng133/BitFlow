@@ -183,53 +183,63 @@ class _MainWindowState extends State<MainWindow> with WindowListener {
                     ),
                   ),
                 ),
-                Row(
-                  children: [
-                    SizedBox(width: sidebarWidth, child: Sidebar()),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          left: 10,
-                          right: 12,
-                          bottom: 12,
-                          top: 8,
-                        ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.surface,
-                            border: Border.all(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.outlineVariant,
-                            ),
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
+                Theme(
+                  data: Theme.of(
+                    context,
+                  ).copyWith(visualDensity: VisualDensity.compact),
+                  child: Row(
+                    children: [
+                      SizedBox(width: sidebarWidth, child: Sidebar()),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: 8,
+                            right: 10,
+                            bottom: 10,
+                            top: 6,
+                          ),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.surface,
+                              border: Border.all(
                                 color: Theme.of(
                                   context,
-                                ).colorScheme.shadow.withValues(alpha: .07),
-                                blurRadius: 18,
-                                offset: const Offset(0, 5),
+                                ).colorScheme.outlineVariant,
                               ),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
-                            child: Obx(
-                              () => IndexedStack(
-                                index: statusGet.page.value.index,
-                                children: [
-                                  DownloadPage(),
-                                  FinishPage(),
-                                  SettingsPage(),
-                                ],
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.shadow.withValues(alpha: .07),
+                                  blurRadius: 14,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                14,
+                                14,
+                                14,
+                                12,
+                              ),
+                              child: Obx(
+                                () => IndexedStack(
+                                  index: statusGet.page.value.index,
+                                  children: [
+                                    DownloadPage(),
+                                    FinishPage(),
+                                    SettingsPage(),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
                 Transform.translate(
                   offset: Offset(sidebarWidth - 5, 0),
