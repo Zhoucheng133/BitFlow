@@ -37,7 +37,7 @@ Also available in English. Click [HERE](/documents/en.md) to view the English ve
 
 ## 移动端
 
-<img src="demo/cn/m.png" alt="demo2.jpg" width="300px" />
+<img src="demo/cn/m.png" width="300px" />
 
 ## 在你的设备上构建
 
