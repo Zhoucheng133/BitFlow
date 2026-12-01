@@ -152,16 +152,19 @@ class _ConfigEditorState extends State<_ConfigEditor> {
     if (initial is bool) {
       return SettingRow(
         label: key.tr,
-        child: Switch(
-          value: values[key] as bool,
-          mouseCursor: SystemMouseCursors.basic,
-          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
-          onChanged: saving
-              ? null
-              : (value) => setState(() {
-                  values[key] = value;
-                  dirty = true;
-                }),
+        child: Transform.scale(
+          scale: 0.8,
+          child: Switch(
+            value: values[key] as bool,
+            mouseCursor: SystemMouseCursors.basic,
+            overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+            onChanged: saving
+                ? null
+                : (value) => setState(() {
+                    values[key] = value;
+                    dirty = true;
+                  }),
+          ),
         ),
       );
     }
