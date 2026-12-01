@@ -96,6 +96,7 @@ const Map<String, String> koKR = {
   'accentTeal': '청록색',
   'add': '추가',
   'setDefault': '기본값으로 설정',
+  'defaultTaskOrder': '기본 작업 정렬',
   'defaultActiveOrder': '기본 활성 작업 정렬',
   'defaultFinishedOrder': '기본 완료된 작업 정렬',
   'updateFrequency': '업데이트 주기',

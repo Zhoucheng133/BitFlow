@@ -102,6 +102,7 @@ const Map<String, String> esES = {
   'accentTeal': 'Turquesa',
   'add': 'Añadir',
   'setDefault': 'Establecer como predeterminado',
+  'defaultTaskOrder': 'Orden predeterminado de tareas',
   'defaultActiveOrder': 'Orden predeterminado de tareas activas',
   'defaultFinishedOrder': 'Orden predeterminado de tareas completadas',
   'updateFrequency': 'Frecuencia de actualización',

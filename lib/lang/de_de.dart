@@ -102,6 +102,7 @@ const Map<String, String> deDE = {
   'accentTeal': 'Türkis',
   'add': 'Hinzufügen',
   'setDefault': 'Als Standard festlegen',
+  'defaultTaskOrder': 'Standardreihenfolge der Aufgaben',
   'defaultActiveOrder': 'Standardreihenfolge aktive Aufgaben',
   'defaultFinishedOrder': 'Standardreihenfolge fertige Aufgaben',
   'updateFrequency': 'Aktualisierungsintervall',

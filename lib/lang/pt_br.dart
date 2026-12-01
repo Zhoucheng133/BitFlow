@@ -102,6 +102,7 @@ const Map<String, String> ptBR = {
   'accentTeal': 'Turquesa',
   'add': 'Adicionar',
   'setDefault': 'Definir como Padrão',
+  'defaultTaskOrder': 'Ordem Padrão de Tarefas',
   'defaultActiveOrder': 'Ordem Padrão de Tarefas Ativas',
   'defaultFinishedOrder': 'Ordem Padrão de Tarefas Concluídas',
   'updateFrequency': 'Frequência de Atualização',

@@ -99,6 +99,7 @@ const Map<String, String> enUS = {
   'accentTeal': 'Teal',
   'add': 'Add',
   'setDefault': 'Set as Default',
+  'defaultTaskOrder': 'Default Task Order',
   'defaultActiveOrder': 'Default Active Task Order',
   'defaultFinishedOrder': 'Default Finished Task Order',
   'updateFrequency': 'Update Frequency',

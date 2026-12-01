@@ -101,6 +101,32 @@ class _BasicSettings extends StatelessWidget {
     final status = Get.find<StatusGet>();
     final theme = Get.find<ThemeGet>();
     final compact = Theme.of(context).visualDensity == VisualDensity.compact;
+    final colors = Theme.of(context).colorScheme;
+    final mobile = !isDesktop();
+
+    Widget orderRow(bool active) {
+      return SettingRow(
+        label: (active ? 'active' : 'finished').tr,
+        child: _ChoiceMenu<OrderTypes>(
+          value: active
+              ? store.defaultActiveOrder.value
+              : store.defaultFinishOrder.value,
+          choices: OrderTypes.values,
+          label: orderToString,
+          onSelected: (value) {
+            final order = active
+                ? store.defaultActiveOrder
+                : store.defaultFinishOrder;
+            order.value = value;
+            store.prefs.setInt(
+              active ? 'defaultActiveOrder' : 'defaultFinishOrder',
+              value.index,
+            );
+          },
+        ),
+      );
+    }
+
     return Obx(
       () => SettingsScroll(
         children: [
@@ -122,29 +148,31 @@ class _BasicSettings extends StatelessWidget {
                   label: Text('${store.freq.value} ${'ms'.tr}'),
                 ),
               ),
-              for (final active in [true, false])
-                SettingRow(
-                  label:
-                      (active ? 'defaultActiveOrder' : 'defaultFinishedOrder')
-                          .tr,
-                  child: _ChoiceMenu<OrderTypes>(
-                    value: active
-                        ? store.defaultActiveOrder.value
-                        : store.defaultFinishOrder.value,
-                    choices: OrderTypes.values,
-                    label: orderToString,
-                    onSelected: (value) {
-                      final order = active
-                          ? store.defaultActiveOrder
-                          : store.defaultFinishOrder;
-                      order.value = value;
-                      store.prefs.setInt(
-                        active ? 'defaultActiveOrder' : 'defaultFinishOrder',
-                        value.index,
-                      );
-                    },
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (mobile)
+                    Padding(
+                      padding: EdgeInsets.only(
+                        top: compact ? 6 : 8,
+                        bottom: compact ? 2 : 4,
+                      ),
+                      child: Text(
+                        'defaultTaskOrder'.tr,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  orderRow(true),
+                  Divider(
+                    height: 1,
+                    color: colors.outlineVariant.withValues(alpha: .45),
                   ),
-                ),
+                  orderRow(false),
+                ],
+              ),
             ],
           ),
           SizedBox(height: compact ? 10 : 14),

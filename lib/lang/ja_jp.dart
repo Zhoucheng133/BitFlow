@@ -96,6 +96,7 @@ const Map<String, String> jaJP = {
   'accentTeal': 'ティール',
   'add': '追加',
   'setDefault': 'デフォルトに設定',
+  'defaultTaskOrder': 'デフォルトタスクの並び順',
   'defaultActiveOrder': 'デフォルトのアクティブタスク順序',
   'defaultFinishedOrder': 'デフォルトの完了タスク順序',
   'updateFrequency': '更新頻度',

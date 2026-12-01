@@ -96,6 +96,7 @@ const Map<String, String> zhCN = {
   'accentTeal': '青色',
   'add': '添加',
   'setDefault': '设为默认',
+  'defaultTaskOrder': '默认任务排序',
   'defaultActiveOrder': '默认活跃任务顺序',
   'defaultFinishedOrder': '默认已完成任务顺序',
   'updateFrequency': '更新频率',

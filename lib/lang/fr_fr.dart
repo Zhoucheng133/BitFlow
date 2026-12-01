@@ -102,6 +102,7 @@ const Map<String, String> frFR = {
   'accentTeal': 'Turquoise',
   'add': 'Ajouter',
   'setDefault': 'Définir par défaut',
+  'defaultTaskOrder': 'Ordre par défaut des tâches',
   'defaultActiveOrder': 'Ordre par défaut des tâches actives',
   'defaultFinishedOrder': 'Ordre par défaut des tâches terminées',
   'updateFrequency': 'Fréquence de mise à jour',

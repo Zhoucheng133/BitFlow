@@ -100,6 +100,7 @@ const Map<String, String> ruRU = {
   'accentTeal': 'Бирюзовый',
   'add': 'Добавить',
   'setDefault': 'Сделать по умолчанию',
+  'defaultTaskOrder': 'Сортировка задач по умолчанию',
   'defaultActiveOrder': 'Сортировка активных по умолчанию',
   'defaultFinishedOrder': 'Сортировка завершенных по умолчанию',
   'updateFrequency': 'Частота обновления',

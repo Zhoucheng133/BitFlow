@@ -96,6 +96,7 @@ const Map<String, String> zhTW = {
   'accentTeal': '青色',
   'add': '新增',
   'setDefault': '設為預設',
+  'defaultTaskOrder': '預設任務排序',
   'defaultActiveOrder': '預設進行中任務排序',
   'defaultFinishedOrder': '預設已完成任務排序',
   'updateFrequency': '更新頻率',
