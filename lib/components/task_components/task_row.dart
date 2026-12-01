@@ -213,9 +213,11 @@ class TaskRow extends StatelessWidget {
                 }
               : null,
           child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: mobile ? 13 : 10,
+            padding: .only(
+              left: 14,
+              right: 14 + MediaQuery.of(context).padding.right,
+              top: mobile ? 13 : 10,
+              bottom: mobile ? 13 : 10,
             ),
             child: Row(
               children: [
