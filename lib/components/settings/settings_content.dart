@@ -25,70 +25,64 @@ class SettingsContent extends StatelessWidget {
       Icons.info_outline_rounded,
     ];
 
-    return Align(
-      alignment: Alignment.topLeft,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 920),
-        child: Obx(() {
-          final selected = status.settingsTab.value;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: compact ? 4 : 8),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(compact ? 12 : 16),
-                ),
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Padding(
-                    padding: const EdgeInsets.all(4),
-                    child: Row(
-                      children: [
-                        for (int i = 0; i < labels.length; i++) ...[
-                          if (i > 0) SizedBox(width: compact ? 4 : 6),
-                          Semantics(
-                            selected: i == selected,
-                            child: TextButton.icon(
-                              style: TextButton.styleFrom(
-                                backgroundColor: i == selected
-                                    ? colors.primary.withValues(alpha: .13)
-                                    : Colors.transparent,
-                                foregroundColor: i == selected
-                                    ? colors.primary
-                                    : colors.onSurfaceVariant,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: compact ? 10 : 12,
-                                ),
-                              ),
-                              icon: Icon(icons[i], size: 16),
-                              label: Text(labels[i]),
-                              onPressed: () => status.settingsTab.value = i,
+    return Obx(() {
+      final selected = status.settingsTab.value;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: compact ? 4 : 8),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerLow,
+              borderRadius: BorderRadius.circular(compact ? 12 : 16),
+            ),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Padding(
+                padding: const EdgeInsets.all(4),
+                child: Row(
+                  children: [
+                    for (int i = 0; i < labels.length; i++) ...[
+                      if (i > 0) SizedBox(width: compact ? 4 : 6),
+                      Semantics(
+                        selected: i == selected,
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                            backgroundColor: i == selected
+                                ? colors.primary.withValues(alpha: .13)
+                                : Colors.transparent,
+                            foregroundColor: i == selected
+                                ? colors.primary
+                                : colors.onSurfaceVariant,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: compact ? 10 : 12,
                             ),
                           ),
-                        ],
-                      ],
-                    ),
-                  ),
+                          icon: Icon(icons[i], size: 16),
+                          label: Text(labels[i]),
+                          onPressed: () => status.settingsTab.value = i,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              SizedBox(height: compact ? 10 : 14),
-              Expanded(
-                child: switch (selected) {
-                  1 => const DownloaderSettings(),
-                  2 => const _AboutSettings(),
-                  _ => const _BasicSettings(),
-                },
-              ),
-            ],
-          );
-        }),
-      ),
-    );
+            ),
+          ),
+          SizedBox(height: compact ? 10 : 14),
+          Expanded(
+            child: switch (selected) {
+              1 => const DownloaderSettings(),
+              2 => const _AboutSettings(),
+              _ => const _BasicSettings(),
+            },
+          ),
+        ],
+      );
+    });
   }
 }
 
