@@ -1,4 +1,5 @@
 import 'package:bit_flow/components/about_content.dart';
+import 'package:bit_flow/components/dropdown.dart';
 import 'package:bit_flow/components/server_manager.dart';
 import 'package:bit_flow/components/settings/setting_components.dart';
 import 'package:bit_flow/components/settings/setting_item.dart';
@@ -317,7 +318,8 @@ class _ChoiceMenu<T> extends StatelessWidget {
         border: Border.all(color: colors.outlineVariant.withValues(alpha: .65)),
       ),
       child: DropdownButtonHideUnderline(
-        child: DropdownButton<T>(
+        child: CustomDropdownButton<T>(
+          customHeight: 40,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           isDense: true,
           borderRadius: BorderRadius.circular(12),

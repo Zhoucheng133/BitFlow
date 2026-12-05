@@ -1,3 +1,4 @@
+import 'package:bit_flow/components/dropdown.dart';
 import 'package:bit_flow/getx/store_get.dart';
 import 'package:bit_flow/service/funcs.dart';
 import 'package:bit_flow/types/store_item.dart';
@@ -118,9 +119,10 @@ class _ServerEditorState extends State<_ServerEditor> {
               mainAxisSize: MainAxisSize.min,
               spacing: 16,
               children: [
-                DropdownButtonFormField<StoreType>(
+                CustomDropdownButtonFormField<StoreType>(
                   isExpanded: true,
                   initialValue: type,
+                  customHeight: 40,
                   borderRadius: BorderRadius.circular(12),
                   decoration: InputDecoration(labelText: 'type'.tr),
                   items: StoreType.values

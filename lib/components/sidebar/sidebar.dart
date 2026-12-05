@@ -1,4 +1,5 @@
 import 'package:bit_flow/components/add_store.dart';
+import 'package:bit_flow/components/dropdown.dart';
 import 'package:bit_flow/components/server_manager.dart';
 import 'package:bit_flow/components/sidebar/sidebar_components.dart';
 import 'package:bit_flow/getx/status_get.dart';
@@ -84,7 +85,8 @@ class Sidebar extends StatelessWidget {
                 side: BorderSide(color: colors.outlineVariant),
               ),
               child: DropdownButtonHideUnderline(
-                child: DropdownButton<int>(
+                child: CustomDropdownButton<int>(
+                  customHeight: 40,
                   isExpanded: true,
                   isDense: true,
                   borderRadius: BorderRadius.circular(12),
