@@ -312,27 +312,30 @@ class _ChoiceMenu<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: colors.outlineVariant.withValues(alpha: .65)),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: CustomDropdownButton<T>(
-          customHeight: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          isDense: true,
-          borderRadius: BorderRadius.circular(12),
-          icon: const Icon(Icons.expand_more_rounded, size: 19),
-          style: Theme.of(context).textTheme.bodyMedium,
-          value: value,
-          items: [
-            for (final item in choices)
-              DropdownMenuItem<T>(value: item, child: Text(label(item))),
-          ],
-          onChanged: (item) {
-            if (item != null) onSelected(item);
-          },
+    return Material(
+      type: MaterialType.transparency,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: colors.outlineVariant.withValues(alpha: .65)),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: CustomDropdownButton<T>(
+            customHeight: 40,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            isDense: true,
+            borderRadius: BorderRadius.circular(12),
+            icon: const Icon(Icons.expand_more_rounded, size: 19),
+            style: Theme.of(context).textTheme.bodyMedium,
+            value: value,
+            items: [
+              for (final item in choices)
+                DropdownMenuItem<T>(value: item, child: Text(label(item))),
+            ],
+            onChanged: (item) {
+              if (item != null) onSelected(item);
+            },
+          ),
         ),
       ),
     );
