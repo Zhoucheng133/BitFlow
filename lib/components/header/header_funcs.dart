@@ -24,10 +24,22 @@ class SortButton extends StatelessWidget {
         },
         itemBuilder: (context) => [
           for (final type in OrderTypes.values)
-            CheckedPopupMenuItem(
+            PopupMenuItem(
+              height: 40,
               value: type,
-              checked: type == order.value,
-              child: Text(orderToString(type)),
+              child: Row(
+                mainAxisSize: .min,
+                crossAxisAlignment: .center,
+                children: [
+                  SizedBox(
+                    width: 40,
+                    child: type == order.value
+                        ? const Icon(Icons.done, size: 18)
+                        : null,
+                  ),
+                  Text(orderToString(type)),
+                ],
+              ),
             ),
         ],
       ),

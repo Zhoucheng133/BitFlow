@@ -117,6 +117,7 @@ class TaskRow extends StatelessWidget {
   List<PopupMenuEntry<_TaskAction>> _menuItems(BuildContext context) => [
     for (final action in _actions)
       PopupMenuItem(
+        height: 40,
         value: action,
         child: Row(
           children: [

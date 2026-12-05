@@ -103,11 +103,17 @@ class _ServerTile extends StatelessWidget {
   List<PopupMenuEntry<_ServerAction>> _menuItems(bool isDefault) => [
     if (!isDefault)
       PopupMenuItem(
+        height: 40,
         value: _ServerAction.setDefault,
         child: Text('setDefault'.tr),
       ),
-    PopupMenuItem(value: _ServerAction.edit, child: Text('edit'.tr)),
     PopupMenuItem(
+      height: 40,
+      value: _ServerAction.edit, 
+      child: Text('edit'.tr)
+    ),
+    PopupMenuItem(
+      height: 40,
       value: _ServerAction.delete,
       child: Text(
         'delete'.tr,

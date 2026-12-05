@@ -121,6 +121,7 @@ class _ServerEditorState extends State<_ServerEditor> {
                 DropdownButtonFormField<StoreType>(
                   isExpanded: true,
                   initialValue: type,
+                  borderRadius: BorderRadius.circular(12),
                   decoration: InputDecoration(labelText: 'type'.tr),
                   items: StoreType.values
                       .map(
