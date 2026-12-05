@@ -1,5 +1,4 @@
 import 'package:bit_flow/components/about_content.dart';
-import 'package:bit_flow/getx/status_get.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -129,49 +128,4 @@ Future<int> freqDialogContent(BuildContext context, int storeFreq) async {
   );
 
   return freq;
-}
-
-void languageDialog(BuildContext context) {
-  final statusGet = Get.find<StatusGet>();
-
-  showDialog(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text("language".tr),
-      content: StatefulBuilder(
-        builder: (context, setState) {
-          return DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              focusColor: Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
-              padding: EdgeInsets.symmetric(horizontal: 10),
-              value: statusGet.lang.value.name,
-              items: supportedLocales
-                  .map(
-                    (item) => DropdownMenuItem<String>(
-                      value: item.name,
-                      child: Text(item.name),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (val) {
-                final index = supportedLocales.indexWhere(
-                  (element) => element.name == val,
-                );
-                statusGet.changeLanguage(index);
-              },
-            ),
-          );
-        },
-      ),
-      actions: [
-        ElevatedButton(
-          child: Text('ok'.tr),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-      ],
-    ),
-  );
 }
