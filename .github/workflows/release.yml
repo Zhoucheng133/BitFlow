@@ -1,0 +1,109 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bit-flow-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build ${{ matrix.package }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            platform: macos
+            package: macOS_ARM64.zip
+          - runner: windows-latest
+            platform: windows
+            package: Windows_x64.zip
+          - runner: ubuntu-latest
+            platform: android
+            package: Android_ARM64.apk
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.41.6'
+
+      - name: Build desktop app
+        if: matrix.platform != 'android'
+        run: flutter build ${{ matrix.platform }}
+
+      - name: Build Android APKs and select ARM64
+        if: matrix.platform == 'android'
+        run: |
+          flutter build apk --split-per-abi
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk Android_ARM64.apk
+
+      - name: Package macOS app
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          app="build/macos/Build/Products/Release/BitFlow.app"
+          test "$(lipo -archs "$app/Contents/MacOS/BitFlow")" = arm64
+          ditto -c -k --sequesterRsrc --keepParent "$app" macOS_ARM64.zip
+
+      - name: Package Windows app directory
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = 'build/windows/x64/runner/Release'
+          foreach ($file in 'bit_flow.exe', 'data/flutter_assets') {
+            if (!(Test-Path "$app/$file")) {
+              throw "Missing $app/$file"
+            }
+          }
+
+          Rename-Item -Path $app -NewName 'BitFlow'
+
+          Compress-Archive `
+            -Path 'build/windows/x64/runner/BitFlow' `
+            -DestinationPath 'Windows_x64.zip' `
+            -CompressionLevel Optimal `
+            -Force
+
+          tar.exe -tf Windows_x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.package }}
+          path: ${{ matrix.package }}
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish version from pubspec.yaml
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(ruby -ryaml -e 'puts YAML.load_file("pubspec.yaml").fetch("version").to_s.split("+").first')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid version: $version"; exit 1; }
+          test -s documents/changelog.md
+          gh release create "v$version" \
+            --target "$GITHUB_SHA" \
+            --title "v$version" \
+            --notes-file documents/changelog.md \
+            dist/macOS_ARM64.zip dist/Windows_x64.zip dist/Android_ARM64.apk
