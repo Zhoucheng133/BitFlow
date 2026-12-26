@@ -38,9 +38,17 @@ jobs:
         if: matrix.platform != 'android'
         run: flutter build ${{ matrix.platform }}
 
+      - name: Set up JDK 17 for Android
+        if: matrix.platform == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - name: Build Android APKs and select ARM64
         if: matrix.platform == 'android'
         run: |
+          flutter config --jdk-dir="$JAVA_HOME"
           flutter build apk --split-per-abi
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk Android_ARM64.apk
 
