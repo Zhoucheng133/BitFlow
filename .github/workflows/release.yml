@@ -23,9 +23,6 @@ jobs:
           - runner: windows-latest
             platform: windows
             package: Windows_x64.zip
-          - runner: ubuntu-latest
-            platform: android
-            package: Android_ARM64.apk
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -35,22 +32,7 @@ jobs:
           flutter-version: '3.41.6'
 
       - name: Build desktop app
-        if: matrix.platform != 'android'
         run: flutter build ${{ matrix.platform }}
-
-      - name: Set up JDK 17 for Android
-        if: matrix.platform == 'android'
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Build Android APKs and select ARM64
-        if: matrix.platform == 'android'
-        run: |
-          flutter config --jdk-dir="$JAVA_HOME"
-          flutter build apk --split-per-abi
-          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk Android_ARM64.apk
 
       - name: Package macOS app
         if: runner.os == 'macOS'
@@ -114,4 +96,4 @@ jobs:
             --target "$GITHUB_SHA" \
             --title "v$version" \
             --notes-file documents/changelog.md \
-            dist/macOS_ARM64.zip dist/Windows_x64.zip dist/Android_ARM64.apk
+            dist/macOS_ARM64.zip dist/Windows_x64.zip
